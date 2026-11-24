@@ -94,7 +94,6 @@ $packagingOptions = !empty($product->packaging)
 
 	<?php include "parts/footer.php"; ?>
 
-/* PHOTO GALLERY */ 
 <script>
 document.querySelectorAll(".thumb").forEach(function (thumb) {
 	thumb.addEventListener("click", function () {
@@ -116,8 +115,10 @@ if (cartForm) {
 		const button  = cartForm.querySelector("button[type=submit]");
 		const message = document.getElementById("cart-message");
 		const id      = cartForm.querySelector('input[name="id"]').value;
+		const say     = function (text) { if (message) message.textContent = text; };
+
 		button.disabled = true;
-		message.textContent = "Adding…";
+		say("Adding…");
 
 		fetch("cart_add.php", {
 			method: "POST",
@@ -139,17 +140,16 @@ if (cartForm) {
 				if (count) count.textContent = data.cartCount;
 				window.location.href = "cart-checkout.php?added=" + id;
 			} else {
-				message.textContent = data.message;
+				say(data.message || "Couldn't add to bag.");
 				button.disabled = false;
 			}
 		})
 		.catch(function (error) {
-			message.textContent = error.message;
+			say(error.message);
 			button.disabled = false;
 		});
 	});
 }
-
 
 </script>
 	

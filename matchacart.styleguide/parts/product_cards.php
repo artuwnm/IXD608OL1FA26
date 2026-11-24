@@ -1,6 +1,9 @@
 <?php
 function productCard($product) {
 	$price = number_format($product->price, 2);
+	$name = e($product->name); 
+	$thumb = e($product->thumbnail); 
+	$id = intval($product->id); 
 
 	return <<<HTML
 	<div class="product-card">

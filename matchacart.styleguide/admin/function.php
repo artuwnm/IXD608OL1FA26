@@ -124,7 +124,7 @@ function getCartItems() {
 		$items[] = $p;
 	}
 	return $items;
-}
+} 
 
 function cartTotals($items, $promo = "") {
 	$subtotal = array_reduce($items, function($sum, $p) { return $sum + $p->total; }, 0);
@@ -136,6 +136,7 @@ function cartTotals($items, $promo = "") {
 		"total"    => $subtotal - $discount,
 	];
 }
+ 
 
 function makeSelect($name, $options, $selected = null, $class = "form-select") {
 	$isList = array_is_list($options);
@@ -149,4 +150,39 @@ function makeSelect($name, $options, $selected = null, $class = "form-select") {
 	}
 
 	return $html . "</select>";
+}
+
+// FILTER & SORT FUNCTION 
+
+function getProducts($category = '', $sort = 'recent', $q = '') {
+    $conn = makeConn();
+
+    $categories = ['drinking', 'baking', 'gifts'];
+    $sorts = [
+        'recent'     => '`date_create` DESC',
+        'price_asc'  => '`price` ASC',
+        'price_desc' => '`price` DESC',
+        'name_asc'   => '`name` ASC',
+        'name_desc'  => '`name` DESC',
+    ];
+
+    $where = [];
+	if ($category === 'featured') {
+   		$where[] = "`featured` = 1";
+	} elseif (in_array($category, $categories, true)) {
+    	$where[] = "`category` = '$category'";
+	}
+
+    $q = trim($q);
+    if ($q !== '') {
+        $safe = $conn->real_escape_string($q);
+        $where[] = "`name` LIKE '%$safe%'";
+    }
+
+    $orderBy = $sorts[$sort] ?? $sorts['recent'];
+    $sql = "SELECT * FROM `products`"
+         . ($where ? " WHERE " . implode(' AND ', $where) : "")
+         . " ORDER BY $orderBy";
+
+    return makeQuery($conn, $sql);
 }

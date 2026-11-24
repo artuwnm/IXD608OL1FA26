@@ -1290,3 +1290,66 @@ form.hotdog {
 	margin-bottom: 8px;
 }
 
+/* SORT, FILTER */ 
+.product-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.product-controls .option-field {
+  margin: 0;                
+  flex: 0 0 260px;
+}
+
+.product-controls .option-select {
+  height: 46px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.category-filters .category-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  margin: 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #CDDCCB;
+  color: #2F2C24;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.category-filters .category-btn:hover {
+  background: #B4C9B1;
+}
+
+.category-filters .category-btn[aria-current="true"] {
+  background: #6E8B6B;
+  color: #FFFFFF;
+}
+
+.category-filters .category-btn:focus-visible {
+  outline: 2px solid #4C5630;
+  outline-offset: 2px;
+}
+
+.product-grid[aria-busy="true"] {
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+
+

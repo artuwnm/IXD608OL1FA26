@@ -1,7 +1,7 @@
 <?php
 include_once "admin/function.php";
 
-// CHANGE QUANTITY 
+// CHANGE QUANTITY
 if (isset($_POST['id'], $_POST['quantity'])) {
 	updateCartItem(intval($_POST['id']), intval($_POST['quantity']), $_POST['packaging'] ?? "");
 	header("Location: cart-checkout.php");
@@ -17,12 +17,26 @@ if (isset($_GET['remove'])) {
 
 // PRODUCTS IN CART + TOTAL
 $products = getCartItems();
-$total = array_reduce($products, function($sum, $p) { return $sum + $p->total; }, 0);
+$total = 0;
+foreach ($products as $p) {
+	$total += $p->total;
+}
 
 // PRODUCT JUST ADDED
-$added = isset($_GET['added'])
-	? array_find($products, function($p) { return $p->id == intval($_GET['added']); })
-	: null;
+$added = null;
+if (isset($_GET['added'])) {
+	$addedId = intval($_GET['added']);
+	foreach ($products as $p) {
+		if ($p->id == $addedId) {
+			$added = $p;
+			break;
+		}
+	}
+}
+
+// QUANTITY 0 = Remove, 1–10
+$qtyOptions = [0 => "Remove"];
+for ($i = 1; $i <= 10; $i++) $qtyOptions[$i] = $i;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -39,7 +53,7 @@ $added = isset($_GET['added'])
 			<h2>Cart</h2>
 
 			<?php if ($added): ?>
-				<h2>You added <?= $added->name ?> to your cart</h2>
+				<p class="cart-added">You added <?= e($added->name) ?> to your cart.</p>
 			<?php endif; ?>
 
 			<?php if (empty($products)): ?>
@@ -49,39 +63,36 @@ $added = isset($_GET['added'])
 			<?php else: ?>
 
 				<?php foreach ($products as $product): ?>
-				<div class="order-item">
-					<div class="profile-small">
-						<img src="img/<?= $product->thumbnail ?>" alt="<?= $product->name ?>">
+					<?php $selectId = "qty-" . intval($product->id) . "-" . preg_replace('/[^a-z0-9]/i', '', $product->packaging); ?>
+					<div class="order-item">
+						<div class="profile-small">
+							<img src="img/<?= e($product->thumbnail) ?>" alt="<?= e($product->name) ?>">
+						</div>
+
+						<div class="order-item-info">
+							<h3 class="product-detail-name"><?= e($product->name) ?></h3>
+
+							<?php if ($product->packaging): ?>
+								<p class="product-detail-desc">Packaging: <?= e(ucfirst($product->packaging)) ?></p>
+							<?php endif; ?>
+							<p class="product-detail-price">Price $<?= number_format($product->price, 2) ?></p>
+
+							<form method="post" action="cart-checkout.php">
+								<input type="hidden" name="id" value="<?= intval($product->id) ?>">
+								<input type="hidden" name="packaging" value="<?= e($product->packaging) ?>">
+
+								<label for="<?= $selectId ?>" class="option-label">Quantity</label>
+								<select name="quantity" id="<?= $selectId ?>" class="option-select" onchange="this.form.submit()">
+									<?php foreach ($qtyOptions as $value => $label): ?>
+										<option value="<?= $value ?>" <?= $value == $product->amount ? "selected" : "" ?>><?= $label ?></option>
+									<?php endforeach; ?>
+								</select>
+							</form>
+
+							<p>Subtotal: $<?= number_format($product->total, 2) ?></p>
+							<a href="cart-checkout.php?remove=<?= intval($product->id) ?>&amp;packaging=<?= urlencode($product->packaging) ?>">Remove</a>
+						</div>
 					</div>
-
-					<div class="order-item-info">
-						<h3 class="product-detail-name"><?= $product->name ?></h3>
-
-						<?php if ($product->packaging): ?> 
-							<p class="product-detail-desc">Packaging: <?= ucfirst($product->packaging) ?></p>
-						<?php endif; ?> 
-						<p class="product-detail-price">Price $<?= number_format($product->price, 2) ?></p>
-
-						<form method="post" action="cart-checkout.php">
-							<input type="hidden" name="id" value="<?= $product->id ?>">
-							<input type="hidden" name="packaging" value="<?= $product->packaging ?>">
-
-
-							<label for="qty-<?= $product->id ?>-<?= $product->packaging ?>" class="option-label">Quantity</label>
-							<?= str_replace("<select", "<select onchange=\"this.form.submit()\"",
-								makeSelect(
-									"quantity",
-									array_combine(range(0, 10), array_merge(["Remove"], range(1, 10))),
-									$product->amount,
-									"option-select",
-									"qty-{$product->id}-{$product->packaging}"
-								)) ?>
-						</form>
-
-						<p>Subtotal: $<?= number_format($product->total, 2) ?></p>
-						<a href="cart-checkout.php?remove=<?= $product->id ?>&packaging=<?= urlencode($product->packaging) ?>">Remove</a>
-					</div>
-				</div>
 				<?php endforeach; ?>
 
 				<h3>Total: $<?= number_format($total, 2) ?></h3>

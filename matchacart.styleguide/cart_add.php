@@ -1,39 +1,40 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 include_once "admin/function.php";
 
-$isFetch  = isset($_SERVER['HTTP_X_REQUESTED_WITH']);
-$id       = isset($_POST['id']) ? intval($_POST['id']) : 0;
-$quantity = isset($_POST['quantity']) ? intval($_POST['quantity']) : 1;
+$isFetch = ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'fetch';
 
-$result = makeQuery(makeConn(), "SELECT * FROM `products` WHERE `id` = $id");
-
-if (empty($result) || $quantity < 1) {
+function cartReply($success, $message, $id, $isFetch) {
 	if ($isFetch) {
-		header("Content-Type: application/json");
-		echo json_encode(["success" => false, "message" => "Product not found."]);
+		header('Content-Type: application/json');
+		echo json_encode([
+			'success'   => $success,
+			'message'   => $message,
+			'cartCount' => cartCount(),
+		]);
+	} elseif ($success) {
+		header("Location: cart-checkout.php?added=$id");
 	} else {
-		header("Location: product_list.php");
+		header("Location: " . ($id ? "product_item.php?id=$id" : "product_list.php"));
 	}
 	exit;
 }
 
-$product = $result[0];
+$id        = intval($_POST['id'] ?? 0);
+$amount    = max(1, intval($_POST['quantity'] ?? 1));
+$packaging = trim($_POST['packaging'] ?? '');
 
-$allowed = array_map("trim", explode(",", $product->packaging ?? ""));
-$packaging = $_POST['packaging'] ?? ""; 
-
-if (!in_array($packaging, $allowed)) $packaging = $allowed[0] ?? ""; 
-
-addToCart($id, $quantity, $packaging); 
-
-if ($isFetch) {
-	header("Content-Type: application/json");
-	echo json_encode([
-		"success"   => true,
-		"message"   => "Added $quantity × {$product->name} to your bag.",
-		"cartCount" => cartCount()
-	]);
-} else {
-	header("Location: cart-checkout.php?added=$id");
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $id < 1) {
+	cartReply(false, 'No product selected.', 0, $isFetch);
 }
-exit;
+
+$found = makeQuery(makeConn(), "SELECT `id` FROM `products` WHERE `id` = $id");
+if (empty($found)) {
+	cartReply(false, 'That product no longer exists.', $id, $isFetch);
+}
+
+addToCart($id, $amount, $packaging);
+cartReply(true, 'Added to bag.', $id, $isFetch);
