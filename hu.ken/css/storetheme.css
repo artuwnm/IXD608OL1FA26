@@ -242,3 +242,78 @@ tbody tr:hover { background:#ead9c6; }
 }
 
 
+/* Product Administration Forms */
+
+.admin-form-card {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5ded7;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b3024;
+    margin-top: 8px;
+}
+
+.admin-form input,
+.admin-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d6cec6;
+    border-radius: 6px;
+    background: #ffffff;
+    font: inherit;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+    outline: 2px solid #8b6b52;
+    outline-offset: 2px;
+}
+
+.admin-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.admin-form button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    background: #4b3024;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-form button:hover {
+    background: #654536;
+}
+
+.admin-form .text-link {
+    text-align: center;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .admin-form-card {
+        padding: 20px;
+        margin: 16px auto;
+    }
+}
