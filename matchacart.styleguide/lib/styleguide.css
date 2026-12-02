@@ -1352,4 +1352,167 @@ form.hotdog {
 }
 
 
+/* PRODUCT LIST ROWS */
+.product-list { list-style: none; margin: 0; padding: 0; }
+.product-row {
+	display: flex;
+	align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6e6e6;
+}
 
+.product-row:last-child { border-bottom: none; }
+
+.product-thumb {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eef2ec;
+}
+
+.product-thumb-empty {
+	display: flex;
+	align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #8a9a86;
+}
+
+.product-title { flex: 1; margin: 0; }
+
+.product-edit {
+	margin-left: auto;
+	padding: 8px 18px;
+  border-radius: 6px;
+  background: #6e9068;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.product-edit:hover, .product-edit:focus { background: #587553; }
+
+.product-notice {
+	padding: 10px 14px;
+	border-radius: 6px;
+  background: #eef2ec;
+  color: #3f5a3b;
+}
+
+/* BACK + DELETE ALL */
+.product-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.product-actions form { margin: 0; }
+.product-actions .action-link,
+.product-actions .action-link:visited {
+	display: inline-block;
+	font-family: inherit;
+  font-size: 20px;  
+	font-weight: 700;
+	line-height: 1.2;
+	color: #6e9068;
+	text-decoration: none;
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+/* TWO CARDS */
+.product-detail-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 24px;
+	align-items: stretch;
+}
+
+.product-detail-grid > .card {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+	.product-detail-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* LEFT CARD, PRODUCT INFO */
+.product-info-thumb {
+	display: block;
+	width: 100%;
+	max-width: 280px;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	border-radius: 12px;
+	background: #eef2ec;
+	margin-bottom: 20px;
+}
+
+.product-info-list { margin: 0; }
+.product-info-list dt { font-size: 14px; color: #8a8a8a; margin-top: 16px; }
+.product-info-list dd {
+	margin: 4px 0 0;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e6e6e6;
+	overflow-wrap: anywhere;
+}
+
+.product-gallery {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.product-gallery .gallery-img {
+	display: block;
+	width: 72px;
+	height: 72px;
+	margin: 0;
+	object-fit: cover;
+	border-radius: 8px;
+	background: #eef2ec;
+}
+
+/* MISSING IMAGE */
+.img-missing {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 4px;
+	box-sizing: border-box;
+	font-size: 9px;
+	line-height: 1.2;
+	color: #b3261e;
+	background: #fdecea !important;
+	border: 1px dashed #b3261e;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+/* RIGHT CARD, FORM */
+.product-detail-grid .form-input,
+.product-detail-grid textarea.form-input {
+	width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.product-detail-grid textarea.form-input { resize: vertical; }
+
+
+  
