@@ -25,10 +25,10 @@ if (
 // Calculate order details
 $orderItems = [];
 $orderSubtotal = 0;
+$purchasedIds = [];
 
-foreach ($_SESSION['cart'] as $cartKey => $item) {
+foreach ($_SESSION['cart'] ?? [] as $cartKey => $item) {
 
-    // Skip old cart data
     if (!is_array($item)) {
         continue;
     }
@@ -51,6 +51,7 @@ foreach ($_SESSION['cart'] as $cartKey => $item) {
         'subtotal' => $subtotal
     ];
 
+    $purchasedIds[] = $id;
     $orderSubtotal += $subtotal;
 }
 
@@ -65,104 +66,417 @@ $taxRate = 0.0825;
 $orderTax = round($orderSubtotal * $taxRate, 2);
 $orderTotal = $orderSubtotal + $orderTax;
 
+// Select recommended products
+$recommendedIds = [];
+
+foreach ($products as $id => $product) {
+
+    if (
+        !in_array((int) $id, $purchasedIds, true) &&
+        (int) ($product['stock'] ?? 0) > 0
+    ) {
+        $recommendedIds[] = $id;
+    }
+}
+
+shuffle($recommendedIds);
+
+$recommendedIds = array_slice($recommendedIds, 0, 3);
+
 // Clear shopping cart after demo checkout
 $_SESSION['cart'] = [];
+unset($_SESSION['last_added']);
+
+function escapeConfirmation($value) {
+    return htmlspecialchars(
+        (string) $value,
+        ENT_QUOTES,
+        'UTF-8'
+    );
+}
 
 include __DIR__ . '/parts/header.php';
 ?>
 
+<style>
+
+    .confirmation-heading {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 32px;
+    }
+
+    .confirmation-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #e7f2e9;
+        color: #357a45;
+        font-size: 36px;
+    }
+
+    .confirmation-note {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .confirmation-card {
+        max-width: 760px;
+        margin: 30px auto;
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e5ded7;
+        border-radius: 12px;
+    }
+
+    .confirmation-item {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 0;
+        border-bottom: 1px solid #e5ded7;
+    }
+
+    .confirmation-item img {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+
+    .confirmation-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .confirmation-details h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+    }
+
+    .confirmation-details p {
+        margin: 4px 0;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .confirmation-price {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .confirmation-totals {
+        margin-top: 24px;
+    }
+
+    .confirmation-total-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 14px 0;
+    }
+
+    .confirmation-grand-total {
+        border-top: 1px solid #d6cec6;
+        padding-top: 18px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #4b3024;
+    }
+
+    .confirmation-actions {
+        text-align: center;
+        margin-top: 24px;
+    }
+
+    .confirmation-button {
+        display: inline-block;
+        padding: 14px 24px;
+        background: #4b3024;
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .confirmation-button:hover {
+        background: #654536;
+    }
+
+    .recommended-section {
+        margin-top: 64px;
+    }
+
+    .recommended-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        max-width: 1100px;
+        margin: 30px auto;
+    }
+
+    .recommended-card {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #e5ded7;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .recommended-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+
+    .recommended-card h3 {
+        margin: 16px 0 8px;
+        font-size: 20px;
+    }
+
+    .recommended-card p {
+        color: #4b3024;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .recommended-card .confirmation-button {
+        margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+
+        .confirmation-card {
+            padding: 20px;
+        }
+
+        .confirmation-item {
+            gap: 12px;
+        }
+
+        .confirmation-item img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .recommended-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .recommended-card img {
+            height: 160px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .recommended-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .recommended-card img {
+            height: 200px;
+        }
+
+    }
+
+</style>
+
 <main>
-    <section class="section products">
+
+    <section class="section">
+
         <div class="container">
 
-            <div class="section-heading">
+            <div class="confirmation-heading">
+
+                <div class="confirmation-icon">
+                    &#10003;
+                </div>
 
                 <p class="eyebrow">
                     Morning Brew Coffee
                 </p>
 
-                <h1>Thank You!</h1>
+                <h1>Thank You for Your Order!</h1>
 
                 <p>
                     Thank you,
-                    <?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>!
+                    <?= escapeConfirmation($name) ?>!
                 </p>
 
                 <p>
                     Your order has been placed successfully.
                 </p>
 
-                <p>
+                <p class="confirmation-note">
                     This is a demo order confirmation.
                     No payment has been processed.
                 </p>
 
             </div>
 
-            <div class="card product-card">
+            <div class="confirmation-card">
 
                 <h2>Order Summary</h2>
 
                 <?php foreach ($orderItems as $item): ?>
 
-                    <h3>
-                        <?= htmlspecialchars($item['product']['name'], ENT_QUOTES, 'UTF-8') ?>
-                    </h3>
+                    <div class="confirmation-item">
 
-                    <p>
-                        Size:
-                        <?= htmlspecialchars($item['size'], ENT_QUOTES, 'UTF-8') ?>
-                    </p>
+                        <img
+                            src="images/products/<?= escapeConfirmation(basename($item['product']['image'])) ?>"
+                            alt="<?= escapeConfirmation($item['product']['name']) ?>"
+                        >
 
-                    <p>
-                        Grind:
-                        <?= htmlspecialchars($item['grind'], ENT_QUOTES, 'UTF-8') ?>
-                    </p>
+                        <div class="confirmation-details">
 
-                    <p>
-                        Quantity:
-                        <?= (int) $item['quantity'] ?>
-                    </p>
+                            <h3>
+                                <?= escapeConfirmation($item['product']['name']) ?>
+                            </h3>
 
-                    <p>
-                        Item Subtotal:
-                        $<?= number_format($item['subtotal'], 2) ?>
-                    </p>
+                            <p>
+                                <?= escapeConfirmation($item['size']) ?>
+                                |
+                                <?= escapeConfirmation($item['grind']) ?>
+                            </p>
 
-                    <hr>
+                            <p>
+                                Quantity:
+                                <?= (int) $item['quantity'] ?>
+                            </p>
+
+                        </div>
+
+                        <span class="confirmation-price">
+
+                            $<?= number_format($item['subtotal'], 2) ?>
+
+                        </span>
+
+                    </div>
 
                 <?php endforeach; ?>
 
-                <p>
-                    Subtotal:
-                    $<?= number_format($orderSubtotal, 2) ?>
-                </p>
+                <div class="confirmation-totals">
 
-                <p>
-                    Tax (8.25%):
-                    $<?= number_format($orderTax, 2) ?>
-                </p>
+                    <div class="confirmation-total-row">
 
-                <h2>
-                    Total:
-                    $<?= number_format($orderTotal, 2) ?>
-                </h2>
+                        <span>Subtotal</span>
 
-                <p>
-                    Your shopping cart has been cleared.
-                </p>
+                        <span>
+                            $<?= number_format($orderSubtotal, 2) ?>
+                        </span>
 
-                <a
-                    href="index.php"
-                    class="button button-primary"
-                >
-                    Back to Home
-                </a>
+                    </div>
+
+                    <div class="confirmation-total-row">
+
+                        <span>Estimated Tax (8.25%)</span>
+
+                        <span>
+                            $<?= number_format($orderTax, 2) ?>
+                        </span>
+
+                    </div>
+
+                    <div class="confirmation-total-row confirmation-grand-total">
+
+                        <span>Order Total</span>
+
+                        <span>
+                            $<?= number_format($orderTotal, 2) ?>
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="confirmation-actions">
+
+                    <p>Your shopping cart has been cleared.</p>
+
+                    <a
+                        href="products.php"
+                        class="confirmation-button"
+                    >
+                        Continue Shopping
+                    </a>
+
+                </div>
 
             </div>
 
+            <?php if (!empty($recommendedIds)): ?>
+
+                <div class="recommended-section">
+
+                    <div class="section-heading">
+
+                        <p class="eyebrow">
+                            Discover More
+                        </p>
+
+                        <h2>You May Also Like</h2>
+
+                        <p>
+                            Explore more of our favorite coffee blends.
+                        </p>
+
+                    </div>
+
+                    <div class="recommended-grid">
+
+                        <?php foreach ($recommendedIds as $recommendedId): ?>
+
+                            <?php $recommended = $products[$recommendedId]; ?>
+
+                            <article class="recommended-card">
+
+                                <img
+                                    src="images/products/<?= escapeConfirmation(basename($recommended['image'])) ?>"
+                                    alt="<?= escapeConfirmation($recommended['name']) ?>"
+                                    loading="lazy"
+                                >
+
+                                <h3>
+                                    <?= escapeConfirmation($recommended['name']) ?>
+                                </h3>
+
+                                <p>
+                                    $<?= number_format($recommended['price'], 2) ?>
+                                </p>
+
+                                <a
+                                    href="product.php?id=<?= (int) $recommendedId ?>"
+                                    class="confirmation-button"
+                                >
+                                    View Product
+                                </a>
+
+                            </article>
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                </div>
+
+            <?php endif; ?>
+
         </div>
+
     </section>
+
 </main>
 
 <?php include __DIR__ . '/parts/footer.php'; ?>

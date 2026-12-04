@@ -17,7 +17,7 @@
     <header class="style-guide-header">
         <div class="container style-guide-header-layout">
 
-            <a class="style-guide-brand" href="../index.html">
+            <a class="style-guide-brand" href="../index.php">
                 Morning Brew Style Guide
             </a>
 
@@ -48,7 +48,7 @@
                     and reusable components used throughout the e-commerce website.
                 </p>
 
-                <a class="button button-light" href="../index.html">
+                <a class="button button-light" href="../index.php">
                     View Website
                 </a>
 
@@ -89,6 +89,7 @@
                         <li><a href="#navigations">Navigations</a></li>
                         <li><a href="#tables">Tables</a></li>
                         <li><a href="#figures">Figures</a></li>
+                        <li><a href="#shopping-flow">Shopping Flow and Responsive Navigation</a></li>
                     </ol>
 
                 </nav>
@@ -610,7 +611,7 @@
                             <option>Select a size</option>
                             <option>12 oz</option>
                             <option>16 oz</option>
-                            <option>20 oz</option>
+                            <option>32 oz</option>
 
                         </select>
 
@@ -629,9 +630,15 @@
                         >
 
                             <option>1</option>
-                            <option>2</option>
-                            <option>3</option>
-                            <option>4</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
 
                         </select>
 
@@ -1018,6 +1025,584 @@
                 </div>
 
             </section>
+
+
+<!-- MODULE 14 SHOPPING FLOW -->
+
+<section class="guide-section" id="shopping-flow">
+
+    <div class="guide-title">
+
+        <span>14</span>
+
+        <div>
+            <p class="eyebrow">E-commerce Components</p>
+            <h2>Shopping Flow and Responsive Navigation</h2>
+        </div>
+
+    </div>
+
+    <style>
+
+        .sg-flow-card {
+            padding: 28px;
+            margin-bottom: 24px;
+            background: #ffffff;
+            border: 1px solid #e5ded7;
+            border-radius: 12px;
+        }
+
+        .sg-success-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: #e7f2e9;
+            color: #357a45;
+            border-radius: 50%;
+            font-size: 32px;
+        }
+
+        .sg-success-heading {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .sg-order-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5ded7;
+        }
+
+        .sg-order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .sg-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sg-item-details h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .sg-item-details p {
+            margin: 4px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .sg-total-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .sg-grand-total {
+            border-top: 1px solid #d6cec6;
+            padding-top: 18px;
+            color: #4b3024;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .sg-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .sg-summary {
+            background: #faf7f3;
+        }
+
+        .sg-recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .sg-recommended-card {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #e5ded7;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .sg-recommended-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .sg-recommended-card .button {
+            margin-top: auto;
+        }
+
+        .sg-mobile-nav {
+            max-width: 360px;
+            margin: 24px auto;
+            background: #231a17;
+            color: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .sg-mobile-nav summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 600;
+        }
+
+        .sg-mobile-nav summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .sg-mobile-nav nav {
+            display: flex;
+            flex-direction: column;
+            margin-top: 16px;
+        }
+
+        .sg-mobile-nav nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 0;
+            border-bottom: 1px solid #654536;
+        }
+
+        @media (max-width: 768px) {
+
+            .sg-flow-card {
+                padding: 20px;
+            }
+
+            .sg-recommended-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .sg-order-item img {
+                width: 60px;
+                height: 60px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .sg-recommended-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sg-actions {
+                flex-direction: column;
+            }
+
+            .sg-actions .button {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- ADDITIONAL COLOR TOKENS -->
+
+    <h3>Additional Color Tokens</h3>
+
+    <p>
+        These colors support checkout, order summaries,
+        success feedback and product recommendations.
+    </p>
+
+    <div class="swatch-grid">
+
+        <article class="swatch">
+            <div style="background:#4B3024"></div>
+            <h3>Coffee Brown</h3>
+            <p>#4B3024</p>
+            <small>Primary actions</small>
+        </article>
+
+        <article class="swatch">
+            <div style="background:#FAF7F3"></div>
+            <h3>Warm Surface</h3>
+            <p>#FAF7F3</p>
+            <small>Order summary background</small>
+        </article>
+
+        <article class="swatch">
+            <div style="background:#E7F2E9"></div>
+            <h3>Success Background</h3>
+            <p>#E7F2E9</p>
+            <small>Confirmation feedback</small>
+        </article>
+
+        <article class="swatch">
+            <div style="background:#357A45"></div>
+            <h3>Success Green</h3>
+            <p>#357A45</p>
+            <small>Success icon</small>
+        </article>
+
+        <article class="swatch">
+            <div style="background:#E5DED7"></div>
+            <h3>Soft Border</h3>
+            <p>#E5DED7</p>
+            <small>Card and component borders</small>
+        </article>
+
+    </div>
+
+
+    <!-- RESPONSIVE NAVIGATION -->
+
+    <h3>Responsive Navigation</h3>
+
+    <div class="sg-flow-card">
+
+        <p>
+            Desktop navigation displays all navigation links.
+            At 768px and below, the navigation collapses
+            into a hamburger menu.
+        </p>
+
+        <details class="sg-mobile-nav">
+
+            <summary>
+                Morning Brew Coffee
+                <span aria-hidden="true">&#9776;</span>
+            </summary>
+
+            <nav aria-label="Mobile navigation example">
+
+                <a href="../index.php">Home</a>
+
+                <a href="../products.php">Shop</a>
+
+                <a href="../index.php#about">About</a>
+
+                <a href="../index.php#contact">Contact</a>
+
+                <a href="../cart.php">Cart (0)</a>
+
+            </nav>
+
+        </details>
+
+        <p class="guide-note">
+            Interactive mobile navigation example.
+            The live website displays the current cart quantity.
+        </p>
+
+    </div>
+
+
+    <!-- ADDED TO CART -->
+
+    <h3>Added to Cart Feedback</h3>
+
+    <div class="sg-flow-card">
+
+        <div class="sg-success-heading">
+
+            <div class="sg-success-icon">
+                &#10003;
+            </div>
+
+            <h2>Added to Your Cart!</h2>
+
+            <p>Your item has been successfully added.</p>
+
+        </div>
+
+        <div class="sg-order-item">
+
+            <img
+                src="../images/products/house-blend.jpeg"
+                alt="House Blend Coffee"
+            >
+
+            <div class="sg-item-details">
+
+                <h3>House Blend</h3>
+
+                <p>Size: 12 oz</p>
+
+                <p>Grind: Whole Bean</p>
+
+                <p>Quantity Added: 2</p>
+
+            </div>
+
+            <strong>$25.98</strong>
+
+        </div>
+
+        <div class="sg-actions">
+
+            <a
+                href="../cart.php"
+                class="button button-primary"
+            >
+                View Cart
+            </a>
+
+            <a
+                href="../products.php"
+                class="button button-secondary"
+            >
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHECKOUT ORDER SUMMARY -->
+
+    <h3>Checkout Order Summary</h3>
+
+    <div class="sg-flow-card sg-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="sg-order-item">
+
+            <img
+                src="../images/products/house-blend.jpeg"
+                alt="House Blend Coffee"
+            >
+
+            <div class="sg-item-details">
+
+                <h3>House Blend</h3>
+
+                <p>12 oz | Whole Bean</p>
+
+                <p>Quantity: 2</p>
+
+            </div>
+
+            <strong>$25.98</strong>
+
+        </div>
+
+        <div class="sg-total-row">
+
+            <span>Subtotal</span>
+
+            <span>$25.98</span>
+
+        </div>
+
+        <div class="sg-total-row">
+
+            <span>Estimated Tax (8.25%)</span>
+
+            <span>$2.14</span>
+
+        </div>
+
+        <div class="sg-total-row sg-grand-total">
+
+            <span>Order Total</span>
+
+            <span>$28.12</span>
+
+        </div>
+
+        <p class="guide-note">
+            Example pricing for design documentation.
+            Actual totals are calculated dynamically.
+        </p>
+
+    </div>
+
+
+    <!-- PURCHASE CONFIRMATION -->
+
+    <h3>Purchase Confirmation</h3>
+
+    <div class="sg-flow-card">
+
+        <div class="sg-success-heading">
+
+            <div class="sg-success-icon">
+                &#10003;
+            </div>
+
+            <h2>Thank You for Your Order!</h2>
+
+            <p>
+                Your order has been placed successfully.
+            </p>
+
+            <p>
+                This is a demo order confirmation.
+                No payment has been processed.
+            </p>
+
+            <div class="sg-actions">
+
+                <a
+                    href="../products.php"
+                    class="button button-primary"
+                >
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECOMMENDED PRODUCTS -->
+
+    <h3>Recommended Products</h3>
+
+    <p>
+        Recommended product cards encourage customers
+        to discover additional coffee blends after checkout.
+    </p>
+
+    <div class="sg-recommended-grid">
+
+        <article class="sg-recommended-card">
+
+            <img
+                src="../images/products/dark-roast.jpeg"
+                alt="Dark Roast Coffee"
+            >
+
+            <h3>Dark Roast</h3>
+
+            <p>$14.99</p>
+
+            <a
+                href="../product.php?id=2"
+                class="button button-primary"
+            >
+                View Product
+            </a>
+
+        </article>
+
+        <article class="sg-recommended-card">
+
+            <img
+                src="../images/products/espresso-blend.jpg"
+                alt="Espresso Blend Coffee"
+            >
+
+            <h3>Espresso Blend</h3>
+
+            <p>$16.99</p>
+
+            <a
+                href="../product.php?id=5"
+                class="button button-primary"
+            >
+                View Product
+            </a>
+
+        </article>
+
+        <article class="sg-recommended-card">
+
+            <img
+                src="../images/products/colombian.jpg"
+                alt="Colombian Coffee"
+            >
+
+            <h3>Colombian Coffee</h3>
+
+            <p>$15.99</p>
+
+            <a
+                href="../product.php?id=6"
+                class="button button-primary"
+            >
+                View Product
+            </a>
+
+        </article>
+
+    </div>
+
+    <p class="guide-note">
+        Product prices shown here are illustrative.
+        The live confirmation page selects available
+        products dynamically from the database.
+    </p>
+
+
+    <!-- RESPONSIVE GUIDELINES -->
+
+    <h3>Responsive Layout Guidelines</h3>
+
+    <div class="card component-stack">
+
+        <p>
+            <strong>Desktop (above 768px):</strong>
+            Full navigation, two-column checkout layout
+            and three-column product recommendations.
+        </p>
+
+        <p>
+            <strong>Tablet and Mobile (768px and below):</strong>
+            Hamburger navigation, single-column checkout
+            and two-column product recommendations.
+        </p>
+
+        <p>
+            <strong>Small Mobile (480px and below):</strong>
+            Single-column product recommendations
+            and vertically stacked action buttons.
+        </p>
+
+        <p>
+            <strong>Accessibility:</strong>
+            Clear form labels, descriptive image alt text,
+            keyboard-accessible navigation and readable
+            success messages.
+        </p>
+
+        <p>
+            <strong>Demo Checkout:</strong>
+            The website demonstrates the shopping workflow.
+            Payment processing and email delivery are
+            not implemented.
+        </p>
+
+    </div>
+
+</section>
+
 
 
         </div>

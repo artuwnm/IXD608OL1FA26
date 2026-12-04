@@ -317,3 +317,101 @@ tbody tr:hover { background:#ead9c6; }
         margin: 16px auto;
     }
 }
+
+
+
+/* ========================================
+   Responsive Navigation - Module 14
+======================================== */
+
+/* Hide hamburger menu on desktop */
+.mobile-menu-toggle {
+    display: none;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+
+    .navbar-layout {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .navbar-layout .brand {
+        font-size: 20px;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        background: transparent;
+        border: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+        transition: transform 0.3s ease,
+                    opacity 0.3s ease;
+    }
+
+    /* Hide navigation by default */
+    .site-nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 0;
+        padding: 12px 0;
+    }
+
+    /* Show navigation when menu is opened */
+    .site-nav.is-open {
+        display: flex;
+    }
+
+    .site-nav a {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+
+    .site-nav a:last-child {
+        border-bottom: none;
+    }
+
+    .site-nav .cart-link {
+        margin: 8px 0 0;
+    }
+
+    /* Animate hamburger into close icon */
+    .mobile-menu-toggle.is-active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.is-active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.is-active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+}
