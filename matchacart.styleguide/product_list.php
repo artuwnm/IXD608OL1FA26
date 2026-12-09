@@ -33,7 +33,7 @@ $current = ['category' => $category, 'sort' => $sort, 'q' => $q];
   <title>Product List</title>
   <?php include "parts/meta.php"; ?>
 
-  <script src="admin/function.js" defer></script>
+  <script src="lib/favorites.js" defer></script>
   <script src="admin/templates.js" defer></script>
 </head>
 

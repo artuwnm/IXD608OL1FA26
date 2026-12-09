@@ -1514,5 +1514,35 @@ form.hotdog {
 }
 .product-detail-grid textarea.form-input { resize: vertical; }
 
+/* FAVORITE (HEART) BUTTON */
+.btn-fav {
+	width: 45px;
+	height: 45px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.15s ease;
+}
+
+.btn-fav svg {
+	width: 18px;              
+	height: 18px;
+	fill: none;
+	stroke: #1d1c1b;
+	stroke-width: 1.8;
+	stroke-linejoin: round;
+	transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.btn-fav:hover svg { stroke: #d33a3a; }
+
+
+.btn-fav[aria-pressed="true"] svg {
+	fill: #d33a3a;
+	stroke: #d33a3a;
+}
+
+.btn-fav:active { transform: scale(0.9); }
+
 
   
