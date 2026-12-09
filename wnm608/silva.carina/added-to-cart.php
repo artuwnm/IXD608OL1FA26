@@ -2,54 +2,74 @@
 
 include_once "lib/php/functions.php";
 
-$product = makeQuery(makeConn(),"SELECT * FROM `products` WHERE `id`=".$_GET['id'])[0];
+$id = (int)($_GET['id'] ?? 0);
+$cart_product = cartItemById($id);
 
-$cart_product = cartItemById($_GET['id']);
+if (!$cart_product) {header("location:cart.php");
+    exit;
+}
+
+$product = makeQuery(makeConn(),"SELECT * FROM `products` WHERE `id`=".$id)[0];
 
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <title>Added to Cart | Clay &amp; Coil</title>
+    <?php include "sections/meta.php"; ?>
 
-	<title>Added Item to Cart</title>
-
-	<?php include "sections/meta.php"; ?>
 </head>
 <body>
 
-	<?php include "sections/navbar.php"; ?>
+    <?php include "sections/navbar.php"; ?>
 
-	<div class="container">
-		<div class="card">
-			<h2> You Added <?= $product->title ?> to your cart </h2>
-			<p>There are now <?= $cart_product-> amount ?> of <?= $product->title?> in your cart</p>
+    <div class="container">
 
-			<div class="display-flex">
-				<div class="flex-none"><a href="product_list.php">Continue Shopping</a></div>
-				<div class="flex-stretch"></div>
-				<div class="flex-none form"><a class="form-button" href="cart.php">Go to cart</a></div>
-			</div>
+        <div class="card">
 
+            <div class="card-section">
+                <small>✓ ADDED TO YOUR CART</small>
+            </div>
 
+            <div class="card-section">
+                <div class="grid gap flex-align-center">
+                    <div class="col-xs-3 col-md-1">
+                        <figure class="figure ratio-4-5">
+                            <img src="img/<?= ($product->thumb_image_url) ?>" alt="<?= ($product->title) ?>">
+                        </figure>
+                    </div>
 
+                    <div class="col-xs-9 col-md-7">
+                        <h4><?=($product->title)?></h4>
+                        <small><?=($product->size)?> &middot;Quantity:<?=$cart_product->amount?></small>
+                        <h4>$<?= number_format($product->price,2)?></h4>
+                    </div>
 
-		</div>
+                    <div class="col-xs-12 col-md-4">
+                        <div class="form-control">
+                            <a href="cart.php" class="form-button">View your cart</a>
+                        </div>
+                        <div class="form-control">
+                            <div class="display-flex flex-justify-center">
+                                <a href="product_list.php"> Continue shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            <div class="card" style="height: 8em;"></div>
 
-	</div>
+            <div>
+                <h3>Complete your ritual.</h3>
+                <p>A little more goodness for your hair.</p>
+                <?php include "sections/featured_product_list.php"; ?>
+            </div>
+        </div>
+     </div>
 
-	<footer class="footbar">
+    <?php include "sections/footbar.php"; ?>
 
-		<div class="card dark">
-			<h3>Sign Up Here</h3>
-			<p>Example for sign up info</p>
-			<form action="#" class="grid gap">
-				<div class="col-xs-12 col-md-8"><div class="hotdog"><input type="email" aria-label="Email address" placeholder="Email address"></div></div>
-				<div class="col-xs-12 col-md-4"><button class="form-button dark" type="submit">Sign up</button></div>
-			</form>
-		</div>
-
-	</footer>
-	
 </body>
-</html> 
+
+</html>

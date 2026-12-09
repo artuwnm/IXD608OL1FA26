@@ -3,76 +3,90 @@
 include_once "lib/php/functions.php";
 include_once "sections/templates.php";
 
-//$cart = makeQuery(makeConn(),"SELECT * FROM `products` WHERE `id` IN (4,7,10)");
-
 $cart_items = getCartItems();
-
+$cart = getCart();
 
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Cart</title>
-
-  <?php include "sections/meta.php"; ?>
+    <meta charset="UTF-8">
+    <title>Your Cart | Clay &amp; Coil</title>
+    <?php include "sections/meta.php"; ?>
 </head>
 
-
 <body>
-  <?php include "sections/navbar.php"; ?>
-  
+    <?php include "sections/navbar.php"; ?>
+    <div class="container">
+        <h2>Your cart</h2>
+        <?php if (count($cart_items)) { ?>
+            <div class="grid gap">
+                <!-- CART ITEMS -->
+                <div class="col-xs-12 col-lg-7">
+                    <div class="card">
+                        <div class="card-section">
+                            <h4>Your ritual essentials.</h4>
+                            <small>
+                                <?= array_reduce($cart, function($r, $o) {
+                                    return $r + $o->amount;
+                                }, 0) ?>
+                                items in your cart
+                            </small>
+                        </div>
+                        <?= array_reduce(
+                            $cart_items,
+                            'cartListTemplate',
+                            ''
+                        ) ?>
+                        <div class="card-section">
+                            <a href="product_list.php">
+                                &larr; Continue shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-<div class="container">
-  <h2>Your cart</h2>
-  <div class="grid gap">
-    <div class="col-xs-12 col-md-7">
+                <!-- ORDER SUMMARY -->
+                <div class="col-xs-12 col-lg-5">
+                    <div class="card">
+                        <h3>Order summary</h3>
+                        <?= cartTotals() ?>
+                    </div>
+                </div>
+            </div>
 
+        <?php } else { ?>
 
-      <div class="card">
-        <table class="table lined horizontal">
-            <thead>
-                <tr>
-                    <th colspan="2">Item</th>
-                    <th>Size</th>
-                    <th>Qty</th>
-                    <th>Price</th>
-                </tr>
-            </thead>
+            <!-- EMPTY CART -->
 
-            <tbody>
-                <?= array_reduce($cart_items, 'cartListTemplate', '') ?>
-            </tbody>
-        </table>
+            <div class="card">
+                <div class="card-section">
+                    <h3>Good hair days await.</h3>
+                    <p>
+                        Your cart is empty, but your next
+                        ritual is waiting to be discovered.
+                    </p>
+                </div>
 
-      </div>
+                <div class="card-section">
+                    <a href="product_list.php" class="form-button">
+                        Explore the collection
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- PRODUCT DISCOVERY -->
+
+            <h3>Start with a little restoration.</h3>
+            <p>
+                Give your hair a little extra love.
+            </p>
+            <?php recommendedCollection("restore"); ?>
+        <?php } ?>
     </div>
-    <div class="col-xs-12 col-md-5">
-      <div class="card flat">
-        <h2>Order summary</h2>
-
-        <?= cartTotals() ?>
-
-      </div>
-      
-    </div>
-
-  </div>
-  
-</div>
-
-<footer class="footbar">
-
-  <div class="card dark">
-    <h3>Sign Up Here</h3>
-    <p>Example for sign up info</p>
-    <form action="#" class="grid gap">
-      <div class="col-xs-12 col-md-8"><div class="hotdog"><input type="email" aria-label="Email address" placeholder="Email address"></div></div>
-      <div class="col-xs-12 col-md-4"><button class="form-button dark" type="submit">Sign up</button></div>
-    </form>
-  </div>
-
-</footer>
-
+    
+    <?php include "sections/footbar.php"; ?>
 
 </body>
+
 </html>

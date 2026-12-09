@@ -22,52 +22,39 @@ $image_elements = array_reduce($images, function($r,$o){
 	<?php include "sections/meta.php"; ?>
 
 	<script src="js/product_thumbnails.js"></script>
+	<script src="js/product_zoom.js"></script>
 
 </head>
 
 <body>
 
 	<?php include "sections/navbar.php"; ?>
-
 	<div class="container">
-
-		<!-- PRODUCT IMAGES -->
-
 		<div class="card">
 			<div class="grid gap">
-
-				<!-- PRODUCT THUMBNAILS -->
 				<div class="col-xs-3 col-md-1">
-					<div class="images-thumbs figure ratio-1-1">
-						<img src="img/<?= $product->thumb_image_url?>" alt="alt text placeholder">
-					</div>
-
-					<div class=" images-thumbs figure ratio-1-1">
-						<?=$image_elements?>
-					</div>
+				    <div class="images-thumbs product-thumbnails figure ratio-1-1">
+				        <img src="img/<?= $product->thumb_image_url ?>" alt="<?= htmlspecialchars($product->title) ?>">
+				        <?= $image_elements ?>
+				    </div>
 				</div>
-
-				<!-- PRODUCT MAIN IMAGE -->
-
 				<div class="col-xs-9 col-md-6">
-					<figure class=" figure ratio-4-5 images-main"><img src="img/<?= $product->thumb_image_url?>" alt=""></figure>
+				    <figure class="figure ratio-4-5 images-main">
+				        <?php if (trim($product->badge ?? '') !== '') { ?>
+				            <span class="product-badge"><?= htmlspecialchars($product->badge) ?></span>
+				        <?php } ?>
+				        <img src="img/<?= $product->thumb_image_url ?>" alt="<?= htmlspecialchars($product->title) ?>">
+				    </figure>
 				</div>
-
-				<!-- PRODUCT INFO -->
 
 				<div class="col-xs-12 col-md-5">
 					<form class="card flat" method="post" action="cart_actions.php?action=add-to-cart">
-
 						<input type="hidden" name="product-id" value="<?= $product->id ?>">
-
 						<div class="card-section">
 							<h2><?= $product->title ?></h2>
 							<h3>$<?= $product->price ?></h3>
 						</div>
-
 						<div class="card-section"><?= $product->collection ?></div>
-
-
 							<div class="grid gap form-control">
 								<div class="col-xs-4">
 									<label for="product-amount" class="form-label">Amount</label>
@@ -87,8 +74,6 @@ $image_elements = array_reduce($images, function($r,$o){
 									</div>
 								</div>
 
-								<!-- FIX -->
-
 								<div class="col-xs-8">
 									<label for="product-size" class="form-label">Size</label>
 									<div class="form-select">
@@ -99,20 +84,37 @@ $image_elements = array_reduce($images, function($r,$o){
 									</div>
 								</div>
 
-								<!-- FIX -->
-
 							</div>
 
 							<div class="form-control">
 								<input type="submit" class="form-button" value="add to cart">
 							</div>
 						
-
 						<div class="card-section product-description">
-							<h3>Product Description</h3>
-							 <p><?= $product->description ?></p>
-							
-						</div>
+						    <details class="product-accordion">
+						        <summary>
+						            <h3>More than a formula</h3>
+						            <span class="accordion-icon" aria-hidden="true"></span>
+						        </summary>
+
+						        <p><?= htmlspecialchars($product->description) ?></p>
+						    </details>
+						 </div>
+
+						    <?php if (!empty($product->instructions)) { ?>
+
+						    <div class="card-section product-description">
+						        <details class="product-accordion">
+						            <summary>
+						                <h3>Make it a ritual</h3>
+						                <span class="accordion-icon" aria-hidden="true"></span>
+						            </summary>
+						            <p><?= htmlspecialchars($product->instructions) ?></p>
+						        </details>
+
+						      </div>
+
+						    <?php } ?>
 					</form>
 				</div>
 
@@ -123,6 +125,8 @@ $image_elements = array_reduce($images, function($r,$o){
 
 	</div>
 
+	<?php include "sections/brandvalues.php"; ?>
+
 
 	<div class="container">
 		<div class="card medium">
@@ -131,8 +135,8 @@ $image_elements = array_reduce($images, function($r,$o){
 					<figure class="figure ratio-1-1"><img src="img/unsplash006.jpg" alt="Curl Defining Cream on a stone dish"></figure>
 				</div>
 				<div class="col-xs-12 col-md-6">
-					<h3>Why you will love it</h3>
-					<p>Defined curls that stay soft. Works on wavy, curly and coily hair.</p>
+					<h3>Make it a ritual.</h3>
+					<p><?= htmlspecialchars($product->instructions) ?></p>
 				</div>
 			</div>
 		</div>
@@ -145,45 +149,7 @@ $image_elements = array_reduce($images, function($r,$o){
 		</div>
 	</div>
 
-
-	<div class="container">
-		<div class="grid gap">
-			<div class="col-xs-6 col-md-3"><div class="card medium"><h4>Benefit</h4><small>This is placeholder benefit text</small></div></div>
-			<div class="col-xs-6 col-md-3"><div class="card medium"><h4>Benefit</h4><small>This is placeholder benefit text</small></div></div>
-			<div class="col-xs-6 col-md-3"><div class="card medium"><h4>Benefit</h4><small>This is placeholder benefit text</small></div></div>
-			<div class="col-xs-6 col-md-3"><div class="card medium"><h4>Benefit</h4><small>This is placeholder benefit text</small></div></div>
-		</div>
-	</div>
-
-
-	<div class="container">
-		<div class="card dark">
-			<h3>Get curl care tips</h3>
-			<p>Routines and early access to new drops.</p>
-			<form action="#" class="grid gap">
-				<div class="col-xs-12 col-md-8">
-					<div class="hotdog"><input type="email" aria-label="Email address" placeholder="Email address"></div>
-				</div>
-				<div class="col-xs-12 col-md-4">
-					<button class="form-button dark" type="submit">Sign up</button>
-				</div>
-			</form>
-		</div>
-	</div>
-
-
-	<footer class="footbar">
-
-		<div class="card dark">
-			<h3>Sign Up Here</h3>
-			<p>Example for sign up info</p>
-			<form action="#" class="grid gap">
-				<div class="col-xs-12 col-md-8"><div class="hotdog"><input type="email" aria-label="Email address" placeholder="Email address"></div></div>
-				<div class="col-xs-12 col-md-4"><button class="form-button dark" type="submit">Sign up</button></div>
-			</form>
-		</div>
-
-	</footer>
+	<?php include "sections/footbar.php"; ?>
 
 </body>
 </html>

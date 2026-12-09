@@ -1,11 +1,21 @@
 <?php
 
 function productsListTemplate($r,$o) {
-	return $r.<<<HTML
+
+    $badge = trim($o->badge ?? '');
+
+    $badge_element = $badge !== ''
+        ? '<span class="product-badge">'
+            . htmlspecialchars($badge) .
+          '</span>'
+        : '';
+
+    return $r.<<<HTML
 
 		<div class="col-xs-12 col-md-4">
 			<figure class="figure product product-overlay ratio-4-5 display-flex flex-column">
 				<div class="product-media flex-none">
+					$badge_element
 					<a href="product_item.php?id=$o->id"><img src="img/$o->thumb_image_url" alt=""></a>
 
 					<form method="post" action="cart_actions.php?action=add-to-cart">
@@ -31,56 +41,61 @@ function productsListTemplate($r,$o) {
 	HTML;
 }
        
-
-  
-  // function selectAmount($amount=1, $total=10) {
-  //     $output = "<select name='amount' class='form-input'>";
-
-  //     for($i=1; $i<=$total; $i++) {
-  //         $output .= "<option ".($i==$amount ? "selected" : "").">$i</option>";
-  //     }
-
-  //     $output .= "</select>";
-
-  //     return $output;
-  // }
-   
-
-
-
 function cartListTemplate($r, $o) {
-	$totalfixed = number_format($o->total,2,'.','');
-	//$selectAmount = selectAmount($o->amount);
+
+    $totalfixed = number_format($o->total, 2, '.', '');
+
+    $title = htmlspecialchars($o->title);
+    $image = htmlspecialchars($o->thumb_image_url);
+    $size = htmlspecialchars($o->size);
 
     return $r.<<<HTML
+        <div class="card-section">
+            <div class="grid gap">
+                <div class="col-xs-4 col-md-3">
+                    <figure class="figure admin-list-thumb">
+                        <a href="product_item.php?id=$o->id">
+                            <img src="img/$image" alt="$title">
+                        </a>
+                    </figure>
+                </div>
 
-    <tr>
-        <td>
-            <figure class="figure images-thumbs">
-                <img src="img/$o->thumb_image_url" alt="$o->title">
-            </figure>
-        </td>
-        <td>
-            <a href="product_item.php?id=$o->id">$o->title</a>
-        </td>
+                <div class="col-xs-8 col-md-9">
+                    <div class="grid gap flex-align-center">
+                        <div class="col-xs-12 col-md-6">
+                            <a href="product_item.php?id=$o->id"><strong>$title</strong></a>
+                            <div> <small>$size</small></div>
+                        </div>
 
-        <td>$o->size</td>
+                        <div class="col-xs-12 col-md-6"><strong>&dollar;$totalfixed</strong></div>
+                        <div class="col-xs-4 col-md-6">
+                            <form action="cart_actions.php?action=delete-cart-item" method="post">
+                                <input type="hidden" name="product-id" value="$o->id">
+                                <button type="submit" class="cart-remove"> Remove</button>
+                            </form>
+                        </div>
 
-        <td>
-        	<form action="cart_actions.php?action=update-cart-item" method="post">
-        	    <input type="hidden" name="product-id" value="$o->id">
-        	    <label class="form-label" for="qty-$o->id">Quantity</label>
-        	    <input
-        	        type="number" name="amount" class="form-input" id="qty-$o->id" min="0" step="1" value="$o->amount" onchange="this.form.submit()">
-        	    </form>
-        </td>
-        <td>&dollar;$totalfixed</td>
-    </tr>
-
-    HTML;
+                        <div class="col-xs-8 col-md-6">
+                            <div class="display-flex flex-justify-end">
+                                <form action="cart_actions.php?action=update-cart-item" method="post">
+                                    <input type="hidden" name="product-id" value="$o->id">
+                                    <div class="quantity-stepper">
+                                        <button type="button" aria-label="Decrease quantity" onclick="if(this.nextElementSibling.valueAsNumber > 1) { this.nextElementSibling.stepDown(); this.form.requestSubmit();}"> &minus;
+                                        </button>
+                                        <input type="number" name="amount" id="qty-$o->id" aria-label="Quantity" min="1"step="1"value="$o->amount"required onchange="this.form.requestSubmit()">
+                                        <button type="button" aria-label="Increase quantity" onclick="this.previousElementSibling.stepUp();this.form.requestSubmit();"> &plus;
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+HTML;
 }
 
-//Cart totals note, if there is no items in cart - shipping = 0 dollars, calculate shipping after address has been added. (or any type into this field)
 
 function cartTotals() {
 	$cart = getCartItems();
@@ -91,8 +106,6 @@ function cartTotals() {
 	$taxedfixed = number_format($cartprice*1.081,2,'.','');
 
 	$fixedplusshipping = number_format($taxedfixed + 10.50, 2, '.', '');
-
-
 
 	return <<<HTML
 		<div class="card-section display-flex">
@@ -119,25 +132,35 @@ function cartTotals() {
 	HTML; 
 }
 
-//How to create Recommended Product suggestions - include and call when implemented :) 
+function recommendedProducts($a) {
+	$products = array_reduce($a,'productsListTemplate');
+	echo <<<HTML
+	<div class="grid gap productlist">$products</div>
+	HTML;
+}
 
-//Ideas -- Collection, Hair type/ curl pattern,  
+function recommendedCategory($cat,$limit=4) {
 
+	$result = makeQuery(makeConn(),"SELECT * FROM `products` WHERE `collection`='$cat' ORDER BY `date_created` DESC LIMIT $limit");
+	recommendedProducts($result);
+}
 
-// function recommendedProducts($а) {
-// $products = array_reduce($a, 'productListTemplate');
-// echo ‹<<HTML
-// ‹div class="grid gap productlist"›$products</div>
-// HTML;
-// }
-// function recommendedCategory ($cat,$limit=3) {
-// result = makeQuery(makeConn(), "SELECT * FROM 'products' WHERE category'='$cat' ORDER BY 'date_create' DESC LIMIT $1imit");
-// recommendedProducts($result);
-// function recommendedsimilar (Scat,$id=0,51imit=3) !
-// $result = makeQuery(makeConn(),"SELECT * FROM
-// products' WHErE 'category ='$cat' AND 'id' <>$id ORDER BY rand() LIMIT $1imit");
-// recommendedProducts ($result);
-//}
+function recommendedCollection($key, $limit = 3) {
+	$collections = [
+		'cleanse' => 'Cleanse / Begin with a clean root.',
+		'restore' => 'Restore / Mend what heat and color take.',
+		'shape'   => 'Shape / Define every coil.',
+		'seal'    => 'Seal / Keep the softness in.',
+	];
+
+	if (!isset($collections[$key])) return;
+
+	$collection = addslashes($collections[$key]);
+	$limit = (int)$limit;
+
+	$result = makeQuery(makeConn(), "SELECT * FROM `products` WHERE `collection`='$collection' ORDER BY `date_created` DESC LIMIT $limit");
+	recommendedProducts($result);
+}
 
 
 

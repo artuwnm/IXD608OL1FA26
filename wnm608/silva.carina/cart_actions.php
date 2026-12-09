@@ -8,9 +8,7 @@ switch ($_GET['action'] ?? '') {
 
 		addToCart($_POST['product-id'],$_POST['product-amount'],$_POST['product-size']);
 		header("location:added-to-cart.php?id={$_POST['product-id']}");
-		break;
-
-	
+		exit;
 	
 	case 'update-cart-item':
 	    $id = filter_input(INPUT_POST, 'product-id', FILTER_VALIDATE_INT);
@@ -36,9 +34,14 @@ switch ($_GET['action'] ?? '') {
 	    exit;
 
 	case 'delete-cart-item':
-		$_SESSION['cart'] = array_filter($_SESSION['cart'], function($o){return $o->id!=$_POST['id'];});
-		header("location:cart.php");
-		break;
+		$id = filter_input(INPUT_POST, 'product-id', FILTER_VALIDATE_INT);
+		 if ($id !== false && $id !== null && $id > 0) {
+		 	 $_SESSION['cart'] = array_values(array_filter(getCart(), function($o) use ($id) {
+		 	 	 return $o->id != $id;}));
+		 	}
+		 	header("location:cart.php");
+		 	exit;
+
 
 	case 'clear-cart':
 		clearCart();

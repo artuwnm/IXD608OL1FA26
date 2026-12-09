@@ -27,5 +27,7 @@ clearCart();
 		</div>
 	</div>
 
+	<?php include "sections/footbar.php"; ?>
+
 </body>
 </html>

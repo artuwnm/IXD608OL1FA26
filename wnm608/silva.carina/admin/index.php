@@ -19,7 +19,7 @@ $empty_product = (object)[
     "compare_at_price" => "26.00",
     "status" => "draft",
     "is_featured" => "1",
-    "badge" => "NEW",
+    "badge" => "",
     "thumb_image_url" => "bounce-placeholder.png",
     "images" => "",
     "seo_title" => "Bounce | Volumizing Mousse for Curls & Coils",
@@ -68,7 +68,7 @@ try {
                 $_POST['product-tags'],
                 $_POST['product-size'],
                 $_POST['product-compare_at_price'],
-                $_POST['product-badge'],
+                trim($_POST['product-badge'] ?? ''),
                 $_POST['product-thumb_image_url'],
                 $_POST['product-images'],
                 $_POST['product-seo_title'],
@@ -123,7 +123,7 @@ try {
                 $_POST['product-tags'],
                 $_POST['product-size'],
                 $_POST['product-compare_at_price'],
-                $_POST['product-badge'],
+                trim($_POST['product-badge'] ?? ''),
                 $_POST['product-thumb_image_url'],
                 $_POST['product-images'],
                 $_POST['product-seo_title'],
@@ -154,24 +154,12 @@ try {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 function productListItem($r, $o) {
     return $r.<<<HTML
 
         <div class="card soft">
-            <div class="display-flex">
-                <div class="flex-none images-thumbs">
+            <div class="display-flex flex-align-center">
+                <div class="flex-none admin-list-thumb">
                     <img src="img/$o->thumb_image_url">
                 </div>
                 <div class="flex-stretch" style="padding: 1em;">
@@ -193,6 +181,7 @@ function showProductPage($o) {
 
     $statuschecked = $o->status == "active" ? "checked" : "";
     $featuredchecked = $o->is_featured == 1 ? "checked" : "";
+    $badge_value = htmlspecialchars($o->badge ?? '', ENT_QUOTES);
 
     $images = array_reduce(explode(",", $o->images), function($r, $o) {
         $o = trim($o);
@@ -231,7 +220,7 @@ function showProductPage($o) {
 
                     <div class="form-control">
                         <label class="form-label">Thumbnail Image</label>
-                        <div class="images-thumbs ratio-1-1">
+                        <div class="admin-media-images">
                             <img src="img/$o->thumb_image_url" alt="$o->title">
                         </div>
                     </div>
@@ -248,7 +237,7 @@ function showProductPage($o) {
 
                     <div class="form-control">
                         <label class="form-label" >Supporting Images</label>
-                        <div class="images-thumbs">$images</div>
+                        <div class="admin-media-images">$images</div>
                     </div>
 
                     
@@ -450,11 +439,10 @@ HTML;
             </div>
 
             <div class="form-control">
-                <label class="form-label">Badge</label>
-                <div>$o->badge</div>
-                <input class="form-button" name="product-badge" id="product-badge" type="text" value="$o->badge" placeholder="custom badge" style="text-transform: uppercase;">
+                <label class="form-label" for="product-badge"> Custom badge</label>
+                <input class="form-input" name="product-badge" id="product-badge" type="text" value="$badge_value" placeholder="e.g. Bestseller"maxlength="32">
+                <small>Leave blank to hide the badge.</small>
             </div>
-
         </div>
 
 HTML;

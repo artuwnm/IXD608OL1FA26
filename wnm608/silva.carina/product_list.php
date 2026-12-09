@@ -39,7 +39,7 @@
 						<div class="display-flex">
 
 							<!-- left: buttons, takes all the leftover space -->
-							<div class="flex-stretch display-flex flex-gap">
+							<div class="flex-wrap display-flex flex-gap">
 								<div class="flex-none">
 									<button data-filter="collection" data-value="" type="button" class="form-button form-button-sort">All</button>
 								</div>
@@ -56,6 +56,8 @@
 									<button data-filter="collection" data-value="Seal" type="button" class="form-button form-button-sort">Seal</button>
 								</div>
 							</div>
+
+							<div class="flex-stretch"></div>
 
 							<!-- right: select, stays its natural size -->
 							<div class="flex-none">
@@ -82,18 +84,7 @@
 		</div>
 	</div>
 
-	<footer class="footbar">
-
-		<div class="card dark">
-			<h3>Sign Up Here</h3>
-			<p>Example for sign up info</p>
-			<form action="#" class="grid gap">
-				<div class="col-xs-12 col-md-8"><div class="hotdog"><input type="email" aria-label="Email address" placeholder="Email address"></div></div>
-				<div class="col-xs-12 col-md-4"><button class="form-button dark" type="submit">Sign up</button></div>
-			</form>
-		</div>
-
-	</footer>
+	<?php include "sections/footbar.php"; ?>
 
 </body>
 </html>
