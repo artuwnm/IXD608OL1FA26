@@ -81,7 +81,6 @@ $packagingOptions = !empty($product->packaging)
 						<?= makeSelect("quantity", range(1, 10), null, "option-select") ?> 
 					</div>
 					
-					<p>15% off! Use code LABORWEEK at checkout</p>
 
 					<button type="submit" class="btn-primary">Add to Bag</button>
 					<p id="cart-message" class="cart-message" aria-live="polite"></p>
