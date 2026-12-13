@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CSS Styleguide</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@400;700&display=swap">
+    <link rel="stylesheet" href="../lib/css/styleguide.css">
+    <link rel="stylesheet" href="../css/storetheme.css">
+
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container display-flex">
+            <div class="flex-none">
+    	        <h1>Far &amp; Found Styleguide</h1>
+            </div>
+
+            <div class="flex-stretch"></div>
+            <nav class="flex-none nav">
+                <ul class="container display-flex">
+                    <li><a href="#tableofcontents">Table of Contents</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" id="tableofcontents">
+        <h2>Table of Contents</h2>
+        <div class="card soft">
+            <nav class="nav">
+                <ul>
+                    <li><a href="#colors">Colors</a></li>
+                    <li><a href="#typography">Typography</a></li>
+                    <ul>
+                        <li><a href="#headings">Headings</a></li>
+                        <li><a href="#paragraphs">Paragraphs</a></li>
+                        <li><a href="#textstyles">Text Styles</a></li>
+                    </ul>
+                    <li><a href="#cards">Cards</a></li>
+                    <li><a href="#herobanner">Hero Banner</a></li>
+                    <li><a href="#tags">Tags</a></li>
+                    <li><a href="#navigations">Navigations</a></li>
+                    <li><a href="#gridsystem">Grid System</a></li>
+                    <li><a href="#tables">Tables</a></li>
+                    <li><a href="#figures">Figures</a></li>
+                    <li><a href="#forms">Forms</a></li>
+                    <li><a href="#shopping">Shopping</a></li>
+                    <li><a href="#icons">Icons</a></li>
+                    <li><a href="#sitenav">Site Header &amp; Footer</a></li>
+                    <li><a href="#productpage">Product Page</a></li>
+                    <li><a href="#cartitem">Cart Item</a></li>
+                    <li><a href="#checkout">Checkout Form</a></li>
+                    <li><a href="#confirmation">Confirmation &amp; Messages</a></li>
+                    <li><a href="#filtersort">Filter &amp; Sort</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container" id="colors">
+        <h2>Colors</h2>
+        <div class="grid gap">
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #c2913e;"></div>
+                    <div><strong>Deep Beige</strong><span>#C2913E</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #e9cc9a;"></div>
+                    <div><strong>Soft Beige</strong><span>#E9CC9A</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #eee2cc;"></div>
+                    <div><strong>Light Beige</strong><span>#EEE2CC</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #000000;"></div>
+                    <div><strong>Black</strong><span>#000000</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #c6beae;"></div>
+                    <div><strong>Warm Grey</strong><span>#C6BEAE</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #e8e6e1;"></div>
+                    <div><strong>Light Grey</strong><span>#E8E6E1</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #f2efe9;"></div>
+                    <div><strong>Cream</strong><span>#F2EFE9</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #f8f6f2;"></div>
+                    <div><strong>Warm White</strong><span>#F8F6F2</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #ffffff;"></div>
+                    <div><strong>Off-white</strong><span>#FFFFFF</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #c83c23;"></div>
+                    <div><strong>Error</strong><span>#C83C23</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #396d1e;"></div>
+                    <div><strong>Success</strong><span>#396D1E</span></div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="color-chip">
+                    <div class="dot" style="background-color: #ca6924;"></div>
+                    <div><strong>Orange</strong><span>#CA6924</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="typography">
+        <h2>Typography</h2>
+
+    	<div class="card soft" id="headings">
+            <h3>Headings</h3>
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+        </div>
+
+        <div class="card soft" id="paragraphs">
+            <h3>Paragraphs</h3>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Soluta quidem rem libero. Saepe est, aperiam deserunt vel quam minima magni quos, odio optio. Id facere placeat totam. Provident, eum laborum.</p>
+            <p>Eligendi ducimus et expedita rerum harum maxime, quia beatae unde nam placeat reprehenderit, repellat obcaecati veritatis distinctio, tempore error ipsum dolore. Sequi, eum quos sapiente sed molestiae qui saepe, consequuntur.</p>
+            <p>At beatae consequatur laboriosam similique eaque totam consequuntur libero blanditiis, quam alias autem atque quo eligendi exercitationem reprehenderit, aliquam hic earum corrupti, voluptatibus cumque! Officia aliquam saepe dolore vel illo.</p>
+        </div>
+
+        <div class="card soft" id="textstyles">
+            <h3>Text Styles</h3>
+            <p class="eyebrow">Fujian, China · Hand Weaving</p>
+            <h2>Handwoven Market Basket</h2>
+            <p class="price">$68</p>
+            <p>Woven from locally grown bamboo, each basket takes two days to shape by hand.</p>
+            <p class="supporting">Supporting text: ships in 2–4 days.</p>
+        </div>
+    </div>
+
+    <div class="container" id="cards">
+        <h2>Cards</h2>
+
+        <div class="grid gap">
+            <div class="col-4">
+                <div class="card">Card</div>
+            </div>
+
+            <div class="col-4">
+                <div class="card soft">Card Soft</div>
+            </div>
+
+            <div class="col-4">
+                <div class="card hard">Card Hard</div>
+            </div>
+
+            <div class="col-4">
+                <div class="card flat">Card Flat</div>
+            </div>
+
+            <div class="col-4">
+                <div class="card dark">Card Dark</div>
+            </div>
+
+            <div class="col-4">
+                <div class="card medium">Card Medium</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="herobanner">
+        <h2>Hero Banner</h2>
+        <div class="view-window" style="background-image: url('../img/hero.jpg');">
+            <div class="hero-overlay">
+                <p class="eyebrow">A world of uncommon objects</p>
+                <h3>Made far away.<br>Found for here.</h3>
+                <p>Discover meaningful objects shaped by the places, hands, and traditions they come from.</p>
+                <a href="#" class="btn">Explore the collection &rsaquo;</a>
+            </div>
+        </div>
+
+    <div class="container" id="tags">
+        <h2>Tags</h2>
+        <div class="card soft">
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Handcrafts</span>
+            <span class="tag">Cultural Goods</span>
+            <span class="tag">Regional Specialties</span>
+        </div>
+    </div>
+
+    <div class="container" id="navigations">
+        <h2>Navigations</h2>
+
+        <script>
+			const makeNav = (classes='') => {
+				const links = ['home', 'store', 'about'];
+				let ran = Math.floor(Math.random()*links.length);
+				document.write(`
+				<div>
+					<nav class="${classes}">
+						<ul>
+						${links.reduce((r,o,i)=>{
+							return r+`<li class="${ran==i?'active':''}"><a href="#">${o}</a></li>`;
+						},'')}
+						</ul>
+					</nav>
+				</div>
+				`);
+			};
+        </script>
+
+        <div class="card soft">
+            <h3>Basic Nav</h3>
+
+            <script>makeNav('nav')</script>
+        </div>
+
+        <div class="card soft">
+            <h3>Pills Nav</h3>
+
+            <script>makeNav('nav nav-pills')</script>
+        </div>
+
+    </div>
+
+    <script>
+        $("#navigations .nav a").on("click",function(e){
+            e.preventDefault();
+            $(this).closest("li").addClass("active")
+                .siblings().removeClass("active")
+        })
+    </script>
+
+    <div class="container" id="gridsystem">
+        <h2>Grid System</h2>
+
+        <div class="grid gap">
+            <div class="col-3"><div class="card medium">col-3</div></div>
+            <div class="col-3"><div class="card medium">col-3</div></div>
+            <div class="col-3"><div class="card medium">col-3</div></div>
+            <div class="col-3"><div class="card medium">col-3</div></div>
+            <div class="col-4"><div class="card medium">col-4</div></div>
+            <div class="col-8"><div class="card medium">col-8</div></div>
+            <div class="col-6"><div class="card medium">col-6</div></div>
+            <div class="col-6"><div class="card medium">col-6</div></div>
+        </div>
+    </div>
+
+	<script>
+	const makeTable = (classes='') => {
+		const head = ['Product','Origin','Qty','Price'];
+		const body = [
+			['Handwoven Bamboo Basket','Fujian, China','1','$48.00'],
+			['Ceramic Tea Set','Jingdezhen, China','2','$72.00'],
+			['Wool Throw Blanket','Cusco, Peru','1','$65.00'],
+			['Olive Oil Soap','Aleppo, Syria','3','$18.00'],
+		];
+
+		// let ran = Math.floor(Math.random()*iinks.length);	
+		document.write(`
+			<table class="${classes}">
+			<thead><tr>${head.reduce((r,o)=>r+`<th>${o}</th>`,'')}</tr></thead>
+			<tbody>${body.reduce((r,o,i)=>r+
+				`<tr>${
+					o.reduce((r,o)=>r+`<td>${o}</td>`,'')
+				}</tr>`,'')
+			}</tbody>
+		</table>
+		`);
+	}
+	</script>
+	<div class="container" id="tables">
+		<h2>Tables</h2>
+
+		<div class="card soft">
+			<h3>Basic Table</h3>
+			
+			<script>makeTable("table")</script>
+		</div>
+
+		<h2 id="figures">Figures</h2>
+
+		<div class="card">
+			<h3>Basic Figure</h3>
+
+			<figure class="figure">
+				<img src="../img/placeholder.png" alt="Product placeholder">
+				<figcaption>Product</figcaption>
+			</figure>
+
+		</div>
+
+		<h3>Figure Grid</h3>
+		<div class="grid gap">
+			<div class="col-4">
+				<figure class="figure">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<figcaption>Product</figcaption>
+				</figure>
+			</div>
+		
+			<div class="col-4">
+				<figure class="figure">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<figcaption>Product</figcaption>
+				</figure>
+			</div>
+		
+			<div class="col-4">
+				<figure class="figure">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<figcaption>Product</figcaption>
+				</figure>
+			</div>
+		</div>
+
+		<h3>Product Grid</h3>
+
+		<div class="grid gap">
+			<div class="col-3">
+				<figure class="figure product">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<figcaption>
+						<div>Product Name</div>
+						<div>$3.99</div>
+						<div class="form-control">
+							<button type="button" class="form-button primary">Add to cart</button>
+						</div>
+					</figcaption>
+				</figure>
+			</div>
+			<div class="col-3">
+				<figure class="figure product">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<figcaption>
+						<div>Product Name</div>
+						<div>$3.99</div>
+						<div class="form-control">
+							<button type="button" class="form-button primary">Add to cart</button>
+						</div>
+					</figcaption>
+				</figure>
+			</div>
+			<div class="col-3">
+				<figure class="figure product">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<figcaption>
+						<div>Product Name</div>
+						<div>$3.99</div>
+						<div class="form-control">
+							<button type="button" class="form-button primary">Add to cart</button>
+						</div>
+					</figcaption>
+				</figure>
+			</div>
+			<div class="col-3">
+				<figure class="figure product">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<figcaption>
+						<div>Product Name</div>
+						<div>$3.99</div>
+						<div class="form-control">
+							<button type="button" class="form-button primary">Add to cart</button>
+						</div>
+					</figcaption>
+				</figure>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="forms">
+		<h2>Forms</h2>
+
+		<h2>Inputs</h2>
+		<div class="card soft">
+			<h3>Default Inputs</h3>
+			<form>
+				<input type="text"><br>
+				<input type="number"><br>
+				<input type="password"><br>
+				<input type="url"><br>
+				<input type="email"><br>
+				<input type="datetime-local"><br>
+				<input type="date"><br>
+				<input type="search"><br>
+			</form>
+
+			<h3>Form Input</h3>
+			<form>
+				<input type="text" class="form-input" placeholder="Text input">
+			</form>
+		</div>
+
+		<h2 id="buttons">Buttons</h2>
+		<div class="card soft">
+			<h3>Default Buttons</h3>
+			<button>Button</button>
+
+			<h3>Form Buttons</h3>
+			<div class="form-control">
+				<button type="button" class="form-button">Button</button>
+			</div>
+			<div class="form-control">
+				<input type="button" class="form-button" value="Input">
+			</div>
+			<div class="form-control">
+				<a href="#" class="form-button">Anchor</a>
+			</div>
+		</div>
+
+		<h2 id="hotdog">Hotdog</h2>
+		<div class="card soft">
+			<div class="form-control">
+				<form class="hotdog">
+					<span style="padding-left: 0.5em; color: var(--color-neutral-medium);">🔍</span>
+					<input type="search" placeholder="Search" style="padding-left: 0.5em;">
+				</form>
+			</div>
+		</div>
+
+		<h2 id="select">Select</h2>
+		<div class="card soft">
+			<div class="form-select">
+				<select>
+					<option>1</option>
+					<option>2</option>
+					<option>3</option>
+					<option>4</option>
+				</select>
+			</div>
+		</div>
+
+		<h2 id="checkboxes">Check Boxes</h2>
+		<div class="card soft">
+			<h3>Basic Checkbox</h3>
+			<label><input type="checkbox"> Label</label> &nbsp;&nbsp;
+			<label><input type="checkbox" checked> Label</label>
+
+			<h3>Heart Checkbox</h3>
+			<div class="favorite">
+				<input type="checkbox" id="favorite-1">
+				<label for="favorite-1">&hearts;</label>
+			</div>
+
+			<h3>Toggle</h3>
+			<div class="toggle">
+				<input type="checkbox" id="toggle-1">
+				<label for="toggle-1"></label>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="shopping">
+		<h2>Shopping</h2>
+
+		<h3>Progress Bar</h3>
+		<div class="card soft">
+			<p>Order Progress</p>
+			<div class="progress">
+				<div class="progress-bar" style="width: 30%;"></div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container" id="icons">
+		<h2>Icons</h2>
+		<div class="card soft">
+			<p class="eyebrow">Iconography Library</p>
+			<div class="grid gap">
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+				<div class="supporting">Home</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+				<div class="supporting">Shop</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+				<div class="supporting">Search</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+				<div class="supporting">Wishlist</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+				<div class="supporting">Account</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
+				<div class="supporting">Cart</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
+				<div class="supporting">Filter</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14l-3-3"/></svg></span>
+				<div class="supporting">Confirmed</div>
+			</div>
+			<div class="col-3 icon-item">
+				<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+				<div class="supporting">Help</div>
+			</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="sitenav">
+		<h2>Site Header &amp; Footer</h2>
+
+		<h3>Header</h3>
+		<header class="site-header">
+			<div class="display-flex flex-align-center site-header-inner">
+				<a href="#" class="logo flex-none">FAR<span>&amp;</span>FOUND</a>
+				<nav class="nav flex-none">
+					<ul class="display-flex">
+						<li class="active"><a href="#">Shop</a></li>
+						<li><a href="#">About</a></li>
+					</ul>
+				</nav>
+				<form class="hotdog flex-stretch">
+					<span class="hotdog-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+					<input type="search" placeholder="Search objects, places, and makers">
+				</form>
+				<nav class="nav flex-none">
+					<ul class="display-flex">
+						<li><a href="#">Cart <span class="badge">1</span></a></li>
+						<li><a href="#">Me</a></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<h3>Footer</h3>
+		<div class="site-footer">
+			<div class="grid gap">
+				<div class="col-4">
+					<a href="#" class="logo">FAR<span>&amp;</span>FOUND</a>
+					<p class="tagline">From there, to here.</p>
+				</div>
+				<div class="col-2 footer-links">
+					<p class="eyebrow-light">Explore</p>
+					<a href="#">Shop all</a>
+					<a href="#">Stories</a>
+					<a href="#">Makers</a>
+				</div>
+				<div class="col-3 footer-links">
+					<p class="eyebrow-light">Information</p>
+					<a href="#">Our approach</a>
+					<a href="#">Shipping &amp; returns</a>
+					<a href="#">Contact</a>
+				</div>
+				<div class="col-3">
+					<p class="eyebrow-light">Letters from Afar</p>
+					<form class="underline-form">
+						<input type="email" placeholder="Your email address">
+						<button type="button" aria-label="Subscribe">&rsaquo;</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="productpage">
+		<h2>Product Page</h2>
+		<div class="grid gap">
+			<div class="col-6">
+				<figure class="figure product">
+					<div class="image-wrap">
+						<img src="../img/placeholder.png" alt="Product placeholder">
+						<div class="favorite heart-overlay">
+							<input type="checkbox" id="favorite-2">
+							<label for="favorite-2">&hearts;</label>
+						</div>
+					</div>
+					<figcaption>
+						<div class="content-heading">Handwoven Market Basket</div>
+						<div class="supporting">Fujian, China</div>
+					</figcaption>
+				</figure>
+			</div>
+			<div class="col-6">
+				<p class="eyebrow">Fujian, China · Hand Weaving</p>
+				<h2>Handwoven Market Basket</h2>
+				<p class="price">$68</p>
+				<p>Woven from locally grown bamboo, each basket takes two days to shape by hand.</p>
+				<hr>
+				<div class="display-flex">
+					<strong class="flex-stretch">Finish</strong>
+					<span>Natural</span>
+				</div>
+				<p>
+					<span class="swatch" style="background-color: #e9cc9a;"></span>
+					<span class="swatch" style="background-color: #c2913e;"></span>
+					<span class="swatch" style="background-color: #000000;"></span>
+				</p>
+				<a href="#" class="form-button primary button-split"><span>Add to cart</span><span>$68</span></a>
+
+				<details class="details" open>
+					<summary>Story &amp; origin</summary>
+					<p>Made in a small family workshop using bamboo harvested from the surrounding hills.</p>
+				</details>
+				<details class="details">
+					<summary>Dimensions &amp; care</summary>
+					<p>15" wide × 11" high. Wipe clean with a soft, dry cloth.</p>
+				</details>
+				<details class="details">
+					<summary>Shipping &amp; returns</summary>
+					<p>Ships in 2–4 days. Returns accepted within 30 days.</p>
+				</details>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="cartitem">
+		<h2>Cart Item</h2>
+		<div class="grid gap">
+			<div class="col-8">
+				<div class="cart-item">
+					<img src="../img/placeholder.png" alt="Product placeholder">
+					<div class="flex-stretch">
+						<p class="eyebrow">Fujian, China</p>
+						<h4>Handwoven Market Basket</h4>
+						<p class="supporting">Finish: Natural</p>
+						<div class="stepper">
+							<button type="button">-</button>
+							<span>1</span>
+							<button type="button">+</button>
+						</div>
+						<a href="#" class="link-underline">Remove</a>
+					</div>
+					<div class="price">$68</div>
+				</div>
+			</div>
+			<div class="col-4">
+				<div class="card soft">
+					<div class="display-flex flex-align-center">
+						<h4 class="flex-stretch">Order summary</h4>
+						<span class="supporting">1 item</span>
+					</div>
+					<table class="table">
+						<tbody>
+							<tr><td>Subtotal</td><td>$68</td></tr>
+							<tr><td>Shipping</td><td>$12</td></tr>
+							<tr><td><strong>Estimated total</strong></td><td><strong>$80</strong></td></tr>
+						</tbody>
+					</table>
+					<div class="form-control">
+						<a href="#" class="form-button primary">Continue to checkout</a>
+					</div>
+					<p class="supporting center"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14l-3-3"/></svg> Secure checkout · 30-day returns</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="checkout">
+		<h2>Checkout Form</h2>
+		<div class="card soft">
+			<h3>Shipping information</h3>
+			<form>
+				<div class="grid gap">
+					<div class="col-6 form-control">
+						<label class="form-label" for="first">First name</label>
+						<input type="text" class="form-input" id="first" placeholder="Qi">
+					</div>
+					<div class="col-6 form-control">
+						<label class="form-label" for="last">Last name</label>
+						<input type="text" class="form-input" id="last" placeholder="Wen">
+					</div>
+					<div class="col-12 form-control">
+						<label class="form-label" for="address">Address</label>
+						<input type="text" class="form-input" id="address" placeholder="Street address">
+					</div>
+					<div class="col-6 form-control">
+						<label class="form-label" for="city">City</label>
+						<input type="text" class="form-input" id="city">
+					</div>
+					<div class="col-3 form-control">
+						<label class="form-label" for="state">State</label>
+						<div class="form-select">
+							<select id="state">
+								<option>CA</option>
+								<option>NY</option>
+								<option>TX</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-3 form-control">
+						<label class="form-label" for="zip">ZIP</label>
+						<input type="text" class="form-input input-error" id="zip" value="123">
+						<div class="form-error">Please enter a 5-digit ZIP code.</div>
+					</div>
+				</div>
+
+				<h3>Payment</h3>
+				<div class="form-control">
+					<label class="form-label" for="card">Card number</label>
+					<input type="text" class="form-input" id="card" placeholder="0000 0000 0000 0000">
+				</div>
+				<div class="form-control">
+					<label><input type="checkbox" checked> Billing address is the same as shipping</label>
+				</div>
+				<div class="form-control">
+					<button type="button" class="form-button primary button-split"><span>Place order</span><span>$80</span></button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div class="container" id="confirmation">
+		<h2>Confirmation &amp; Messages</h2>
+		<div class="message success">
+			<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14l-3-3"/></svg></span>
+			<div>
+				<strong>Thank you, your order is confirmed.</strong>
+				<div class="supporting">Order #FF-1042 · Ships in 2–4 days.</div>
+			</div>
+		</div>
+		<div class="message error">
+			<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+			<div>
+				<strong>Payment could not be processed.</strong>
+				<div class="supporting">Please check your card details and try again.</div>
+			</div>
+		</div>
+		<div class="message warning">
+			<span class="icon-circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+			<div>
+				<strong>Only 2 left in stock.</strong>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="filtersort">
+		<h2>Filter &amp; Sort</h2>
+		<div class="card soft">
+			<div class="display-flex flex-align-center filter-bar">
+				<button type="button" class="form-button filter-button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> Filter</button>
+				<div class="flex-stretch"></div>
+				<div class="form-select sort-select">
+					<select>
+						<option>Sort: Featured</option>
+						<option>Price: Low to high</option>
+						<option>Price: High to low</option>
+						<option>Newest</option>
+					</select>
+				</div>
+			</div>
+
+			<details class="details" open>
+				<summary>Region</summary>
+				<p>
+					<label><input type="checkbox"> Asia</label><br>
+					<label><input type="checkbox" checked> Europe</label><br>
+					<label><input type="checkbox"> South America</label>
+				</p>
+			</details>
+			<details class="details">
+				<summary>Category</summary>
+				<p>
+					<label><input type="checkbox"> Baskets</label><br>
+					<label><input type="checkbox"> Ceramics</label><br>
+					<label><input type="checkbox"> Textiles</label>
+				</p>
+			</details>
+		</div>
+	</div>
+
+    <script>
+        $(".stepper button").on("click",function(){
+            const $num = $(this).siblings("span");
+            let qty = parseInt($num.text());
+            qty += $(this).text()=="+" ? 1 : -1;
+            if(qty < 1) qty = 1;
+            $num.text(qty);
+        })
+    </script>
+
+    <footer class="footer">
+        <p>&copy; 2026 Qi Wen. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
