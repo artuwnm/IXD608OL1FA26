@@ -114,20 +114,18 @@ $story_image = $story ? $story->image : "img/placeholder.png";
 				<p class="eyebrow">Letters from afar</p>
 				<h2>Bring the world a little closer.</h2>
 				<p class="home-newsletter-copy">New discoveries, maker stories, and remarkable places&mdash;sent occasionally and always with care.</p>
-				<form class="subscribe-form" id="subscribe-form">
+				<form class="subscribe-form" data-thanks="You're on the list. Welcome to Far &amp; Found.">
 					<label>
 						<span class="sr-only">Email address</span>
 						<input type="email" placeholder="Email address" required>
 					</label>
 					<button type="submit" class="button">Subscribe <?php echo arrowIcon() ?></button>
 				</form>
-				<p class="subscribe-message" id="subscribe-message">No clutter. Just good objects and the stories behind them.</p>
+				<p class="subscribe-message" aria-live="polite">No clutter. Just good objects and the stories behind them.</p>
 			</div>
 		</section>
 	</main>
 
 	<?php include "parts/footer.php" ?>
-
-	<script src="js/newsletter.js?v=<?php echo filemtime("js/newsletter.js") ?>"></script>
 </body>
 </html>

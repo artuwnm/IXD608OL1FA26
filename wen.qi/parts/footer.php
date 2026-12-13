@@ -19,10 +19,11 @@
 		<div class="col-xs-12 col-md-4 footer-newsletter">
 			<strong>Letters from afar</strong>
 			<p>New discoveries, maker stories, and places worth knowing.</p>
-			<form class="underline-form">
-				<input type="email" placeholder="Your email address" aria-label="Your email address">
-				<button type="button" aria-label="Subscribe">&rsaquo;</button>
+			<form class="underline-form" data-thanks="You're on the list. Welcome to Far &amp; Found.">
+				<input type="email" placeholder="Your email address" aria-label="Your email address" required>
+				<button type="submit" aria-label="Subscribe">&rsaquo;</button>
 			</form>
+			<p class="subscribe-message" aria-live="polite"></p>
 		</div>
 	</div>
 	<div class="container footer-bottom">
@@ -31,3 +32,5 @@
 		<span>Instagram &middot; Pinterest</span>
 	</div>
 </footer>
+
+<script src="js/forms.js?v=<?php echo filemtime("js/forms.js") ?>"></script>
