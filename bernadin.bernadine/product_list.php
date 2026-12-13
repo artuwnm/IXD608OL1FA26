@@ -79,6 +79,7 @@ include_once "parts/templates.php";
 
 
 	</div>
-	
+	<?php include "parts/footer.php"; ?>
+
 </body>
 </html>

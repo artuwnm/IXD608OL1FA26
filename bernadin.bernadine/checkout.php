@@ -17,7 +17,8 @@ $cart_items = getCartItems();
     <?php include "parts/meta.php"; ?>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Antic+Didone&family=Satisfy&display=swap');
+       @import url('https://fonts.googleapis.com/css2?family=Antic+Didone&family=Luckiest+Guy&family=Satisfy&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Antic+Didone&family=Luckiest+Guy&family=Satisfy&family=Tangerine:wght@400;700&display=swap');
     </style>
 </head>
 
@@ -231,6 +232,7 @@ $cart_items = getCartItems();
         <?php } ?>
 
     </main>
+<?php include "parts/footer.php"; ?>
 
 </body>
 </html>

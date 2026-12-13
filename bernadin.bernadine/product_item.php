@@ -22,7 +22,11 @@ $stmt->close();
 $conn->close();
 
 if (!$product) {
-    die("Product not found.");
+    http_response_code(404);
+    $product = (object)[
+        'name' => 'Product Not Found',
+        'description' => "Sorry, we couldn't find this invitation."
+    ];
 }
 
 $images = explode(",", $product->images);
@@ -144,6 +148,7 @@ $image_elements = array_reduce($images, function($r, $o) {
         </div>
 
     </div>
+    <?php include "parts/footer.php"; ?>
 
 </body>
 </html>

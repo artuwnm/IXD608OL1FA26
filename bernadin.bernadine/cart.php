@@ -68,5 +68,7 @@ $cart = getCart();
 
             		<a href="checkout.php">Proceed to Checkout</a>
     </div>
+    <?php include "parts/footer.php"; ?>
+
 </body>
 </html>

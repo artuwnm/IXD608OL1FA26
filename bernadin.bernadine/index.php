@@ -1,8 +1,9 @@
 <?php
 
 
-include_once "lib/php/functions.php"
+include_once "lib/php/functions.php";
 
+$featured = makeQuery(makeConn(), "SELECT * FROM products ORDER BY id ASC LIMIT 3");
 
 
 ?><!DOCTYPE html>
@@ -20,6 +21,7 @@ include_once "lib/php/functions.php"
 </style>
 
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
 
 	<body>
 
@@ -38,8 +40,46 @@ include_once "lib/php/functions.php"
                 </a>
             </div>
     </section>
+        <section class="container">
+        <h2>Featured Invitations</h2>
+        <p>Explore some of our favorite designs for life's special moments.</p>
+
+        <div class="grid gap">
+
+            <?php foreach($featured as $product): ?>
+
+                <div class="col-md-4">
+                    <div class="card soft">
+
+                        <img
+                            src="img/<?= htmlspecialchars($product->thumbnail) ?>"
+                            alt="<?= htmlspecialchars($product->name) ?>"
+                        >
+
+                        <div class="card-section">
+                            <h3><?= htmlspecialchars($product->name) ?></h3>
+
+                            <p>$<?= number_format($product->price, 2) ?></p>
+
+                            <a href="product_item.php?id=<?= $product->id ?>">
+                                View Invitation
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <a href="product_list.php" class="home-button">
+            Browse All Invitations
+        </a>
+    </section>
 
 	</main>
+	<?php include "parts/footer.php"; ?>
 
 	</body>
 </html>

@@ -56,27 +56,54 @@ body {
 .menu-button label { display:none; }
 
 @media (max-width: 600px) {
-    .navbar .display-flex{
-        flex-wrap:wrap;
+
+    .navbar .container.display-flex {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        align-items: center;
     }
-    .navbar .nav{
-        width:100%;
-        display:none;
+
+    .navbar h1 {
+        font-size: 1.5rem;
+        padding-left: 0;
     }
-    .navbar .nav-flex ul {
-        display: block;
+
+    .navbar .menu-button {
+        margin-left: auto;
+    }
+
+    .navbar .nav {
+        display: none;
+        width: 100%;
+        flex: 0 0 100%;
+    }
+
+    .navbar .nav ul {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 0;
+        margin: 0;
     }
 
     .navbar .nav li {
-        line-height: 2em;
-    }
-    .menu-button label {
-        display: block;
-        padding: 0.1em;
+        width: 100%;
+        text-align: center;
+        line-height: 2.5em;
     }
 
-    #menu:checked+.navbar .nav {
-        display:block;
+    .menu-button label {
+        display: block;
+        padding: 0.3em;
+        font-size: 2rem;
+        cursor: pointer;
+    }
+
+    #menu:checked + .navbar .nav {
+        display: block;
     }
 }
 
@@ -179,15 +206,29 @@ body {
 }
 
 .images-main img {
-    width:100;
-    height:40vh;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 45vh;
     object-fit: contain;
 }
 
+.images-main {
+    width: 100%;
+    min-width: 0;
+}
+
+.images-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 100%;
+}
 
 .images-thumbs img {
-    width:8em;
-    height:6em;
+    width: 8em;
+    max-width: 100%;
+    height: 6em;
     object-fit: contain;
 }
 
@@ -223,11 +264,12 @@ body {
 
 .product-detail-grid > div {
     grid-column: auto;
+    min-width: 0;
 }
 
 @media (min-width: 801px) {
     .product-detail-grid {
-        grid-template-columns: 3fr 2fr;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     }
 }
 
@@ -258,21 +300,22 @@ body {
     position: relative;
     z-index: 2;
     text-align: center;
-    padding: 2em;
+    padding: 1.5em;
+    width: 100%;
     max-width: 650px;
     color: #333;
 }
 
 .hero-content h1 {
     font-family: 'Antic Didone', serif;
-    font-size: clamp(3rem, 7vw, 5rem);
+    font-size: clamp(2.2rem, 7vw, 5rem);
     margin-bottom: 0.2em;
 }
 
 .hero-content p {
-    font-size: 3em;
-    margin-bottom: 2em;
-    font-family: 'Tangerine';
+    font-size: clamp(1.8rem, 5vw, 3em);
+    margin-bottom: 1.5em;
+    font-family: 'Tangerine', cursive;
 }
 
 .home-button {
@@ -292,13 +335,134 @@ body {
 
 
 
+.site-footer {
+    background-color: #f5eeee;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.site-footer h2 {
+    font-family: 'Antic Didone', serif;
+    margin-bottom: 10px;
+}
+
+.site-footer p {
+    margin: 10px 0;
+}
+
+.site-footer nav {
+    margin: 20px 0;
+}
+
+.site-footer nav a {
+    text-decoration: none;
+    color: #755b62;
+    margin: 0 8px;
+}
+
+.site-footer nav a:hover {
+    text-decoration: underline;
+}
 
 
+.site-footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.site-footer h2,
+.site-footer p,
+.site-footer nav {
+    text-align: center;
+}
 
 
+@media (max-width: 600px) {
 
+    .home-hero {
+        height: 75svh;
+        min-height: 450px;
+    }
 
+    .hero-content {
+        padding: 1em;
+    }
 
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
 
+    .hero-content p {
+        font-size: 2rem;
+        margin-bottom: 1.5em;
+    }
 
+    .home-button {
+        padding: 0.8em 1.2em;
+        max-width: 100%;
+    }
+
+    .site-footer {
+        padding: 30px 15px;
+    }
+
+    .site-footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .site-footer nav a {
+        margin: 0;
+    }
+
+    .site-footer .container {
+        width: 100%;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    width: 100%;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+
+    .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .grid > div,
+    .grid > [class*="col-"] {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .card {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+}
 
