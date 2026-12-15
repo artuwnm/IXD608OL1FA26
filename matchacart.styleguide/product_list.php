@@ -34,7 +34,6 @@ $current = ['category' => $category, 'sort' => $sort, 'q' => $q];
   <?php include "parts/meta.php"; ?>
 
   <script src="lib/favorites.js" defer></script>
-  <script src="admin/templates.js" defer></script>
 </head>
 
 <body>

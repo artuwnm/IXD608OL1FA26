@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 09, 2026 at 02:10 AM
+-- Generation Time: Dec 14, 2026 at 05:45 PM
 -- Server version: 10.11.19-MariaDB-cll-lve
 -- PHP Version: 8.4.28
 
@@ -47,7 +47,7 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `price`, `quantity`, `category`, `date_create`, `date_modify`, `description`, `thumbnail`, `images`, `packaging`, `featured`) VALUES
-(1, 'Ceremonial Grade Matcha (30g)', 32.00, 30, 'baking', '2026-11-03 17:19:21', '2026-12-09 00:37:12', 'First-harvest, stone-ground matcha with a smooth, naturally sweet taste. Best whisked with water in the traditional way.', 'drinking_ceremonial_matcha.png.webp', 'drinking_ceremonial_matcha.png.webp, drinking_ceremonial_matcha 2.png.webp', 'tin,paper bag', 1),
+(1, 'Ceremonial Grade Matcha (30g)', 32.00, 30, 'drinking', '2026-11-03 17:19:21', '2026-12-10 06:06:20', 'First-harvest, stone-ground matcha with a smooth, naturally sweet taste. Best whisked with water in the traditional way.', 'drinking_ceremonial_matcha.png.webp', 'drinking_ceremonial_matcha.png.webp, drinking_ceremonial_matcha 2.png.webp', 'tin,paper bag', 1),
 (2, 'Everyday Latte Matcha (100g)', 28.00, 10, 'drinking', '2026-11-03 17:24:54', '2026-11-03 17:24:54', 'A bold, vibrant blend made to stand up to milk. Ideal for lattes, iced drinks and smoothies.', 'drink_everyday_matcha.png', 'drink_everyday_matcha.png', 'tin,paper bag', 0),
 (3, 'Culinary Baking Matcha (100g)', 18.00, 25, 'baking', '2026-11-03 17:27:13', '2026-12-09 00:38:20', 'Robust flavor and bright color that holds up in cookies, cakes, pastries and ice cream.', 'baking_matcha.jpg.webp', 'baking_matcha.jpg.webp', 'tin,paper bag', 0),
 (4, 'Culinary Matcha Bulk Bag (500g)', 55.00, 12, 'baking', '2026-11-03 17:29:41', '2026-11-03 17:29:41', 'A large-format culinary grade for bakeries, cafés and frequent home bakers.', 'baking_matcha_bulk.webp', 'baking_matcha_bulk.webp', 'tin,paper bag', 0),
