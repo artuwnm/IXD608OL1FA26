@@ -10,4 +10,5 @@ FINAL PROJECT: MATCHACART
 
 - https://eelviradesign.com/matchacart.styleguide/product-admin.php 
 
-- https://github.com/estherelvira/IXD608-OL1
+- https://github.com/estherlvira/IXD608-OL1
+
