@@ -26,59 +26,6 @@ function sopheaStartSession(): void
     session_start();
 }
 
-function sopheaAdminAuthenticated(): bool
-{
-    sopheaStartSession();
-
-    return ($_SESSION['sophea_admin'] ?? false) === true;
-}
-
-function sopheaRequireAdmin(): void
-{
-    if (!sopheaAdminAuthenticated()) {
-        header('Location: login.php');
-        exit;
-    }
-}
-
-function sopheaLogin(string $password): bool
-{
-    sopheaStartSession();
-
-    $configPath = dirname(__DIR__, 3) . '/sophea_private/admin_config.php';
-
-    if (!is_file($configPath)) {
-        throw new RuntimeException('Administrator configuration not found.');
-    }
-
-    $config = require $configPath;
-
-    $hash = $config['password_hash'] ?? '';
-
-    if (!is_string($hash) || $hash === '') {
-        return false;
-    }
-
-    if (!password_verify($password, $hash)) {
-        return false;
-    }
-
-    session_regenerate_id(true);
-
-    $_SESSION['sophea_admin'] = true;
-
-    return true;
-}
-
-function sopheaLogout(): void
-{
-    sopheaStartSession();
-
-    $_SESSION = [];
-
-    session_destroy();
-}
-
 function sopheaCsrfToken(): string
 {
     sopheaStartSession();

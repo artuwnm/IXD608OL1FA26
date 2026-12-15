@@ -140,7 +140,7 @@ try {
     // BUILD SEARCH AND FILTER CONDITIONS
     // =========================================
 
-    $conditions = [];
+    $conditions = ["category != 'concept'"];
     $parameters = [];
     $types = '';
 

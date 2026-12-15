@@ -43,7 +43,7 @@ try {
 
     $categoryResult = makeQuery(
         $conn,
-        'SELECT DISTINCT category FROM products ORDER BY category'
+        "SELECT DISTINCT category FROM products WHERE category != 'concept'ORDER BY category"
     );
 
     while ($row = $categoryResult->fetch_assoc()) {
@@ -57,7 +57,7 @@ try {
         $category = 'all';
     }
 
-    $conditions = [];
+    $conditions = ["category != 'concept'"];
     $params = [];
     $types = '';
 

@@ -1,8 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../../php/auth.php';
-
-
 require_once __DIR__ . '/../../php/functions.php';
 
 $products = [];
@@ -45,257 +43,24 @@ $csrfToken = sopheaCsrfToken();
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <meta name="robots" content="noindex, nofollow">
 
     <title>SOPHEA | Product Administration</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+    <link rel="stylesheet"
+          href="/IXD608OL1FA26/amaya.jonathan/css/admin.css?v=5">
 
-        body {
-            margin: 0;
-            background: #F4EFE7;
-            color: #24211D;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .navbar {
-            background: #24211D;
-            color: #F4EFE7;
-            padding: 25px 40px;
-        }
-
-        .navbar h1 {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 400;
-            letter-spacing: 5px;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 30px;
-            list-style: none;
-            padding: 0;
-            margin: 20px 0 0;
-        }
-
-        .nav a,
-        .logout-button {
-            color: #F4EFE7;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 400;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .nav a:hover,
-        .logout-button:hover {
-            text-decoration: underline;
-        }
-
-        .logout-form {
-            margin: 0;
-        }
-
-        .logout-button {
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 30px;
-        }
-
-        .page-title {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 38px;
-            font-weight: 400;
-            margin: 0 0 15px;
-        }
-
-        .page-description {
-            color: #77736F;
-            line-height: 1.8;
-            margin-bottom: 35px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 14px 24px;
-            background: #24211D;
-            color: #FFFFFF;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .button:hover {
-            background: #78604C;
-        }
-
-        .product-section {
-            background: #FFFFFF;
-            border: 1px solid #DEDAD4;
-            margin-top: 35px;
-        }
-
-        .section-heading {
-            padding: 25px 30px;
-            border-bottom: 1px solid #DEDAD4;
-        }
-
-        .section-heading h2 {
-            font-family: Georgia, serif;
-            font-size: 26px;
-            font-weight: 400;
-            margin: 0;
-        }
-
-        .product-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .product-list li {
-            border-bottom: 1px solid #DEDAD4;
-        }
-
-        .product-list li:last-child {
-            border-bottom: none;
-        }
-
-        .product-list a {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 22px 30px;
-        }
-
-        .product-list a:hover {
-            background: #FAF8F5;
-        }
-
-        .product-name {
-            font-weight: 600;
-        }
-
-        .product-category {
-            display: block;
-            color: #77736F;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        .product-details {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .product-price {
-            white-space: nowrap;
-        }
-
-        .edit-link {
-            color: #78604C;
-            font-size: 12px;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        .message {
-            padding: 20px 30px;
-            color: #77736F;
-        }
-
-        .error {
-            color: #A13B32;
-        }
-
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 25px 20px;
-            }
-
-            .nav {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-            }
-
-            .container {
-                padding: 35px 20px;
-            }
-
-            .page-title {
-                font-size: 30px;
-            }
-
-            .product-list a {
-                padding: 20px;
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
-    <header class="navbar">
-
-        <h1>SOPHEA</h1>
-
-        <nav>
-            <ul class="nav">
-
-                <li>
-                    <a href="index.php">
-                        Product Administration
-                    </a>
-                </li>
-
-                <li>
-                    <a href="products.php">
-                        Product List
-                    </a>
-                </li>
-
-                <li>
-                    <a href="products.php#product-form">
-                        Add New Product
-                    </a>
-                </li>
-
-            </ul>
-        </nav>
-
-    </header>
+    <?php include __DIR__ . '/../../parts/admin-header.php'; ?>
 
     <main class="container">
 
@@ -307,10 +72,8 @@ $csrfToken = sopheaCsrfToken();
             Manage products in the SOPHEA collection.
         </p>
 
-        <a
-            href="products.php#product-form"
-            class="button"
-        >
+        <a href="products.php#product-form"
+           class="button">
             Add New Product
         </a>
 
@@ -339,9 +102,11 @@ $csrfToken = sopheaCsrfToken();
                     <?php foreach ($products as $product): ?>
 
                         <li>
+
                             <a href="products.php?id=<?= (int) $product['id'] ?>#product-form">
 
                                 <div>
+
                                     <span class="product-name">
                                         <?= escapeAdmin($product['name']) ?>
                                     </span>
@@ -349,6 +114,7 @@ $csrfToken = sopheaCsrfToken();
                                     <span class="product-category">
                                         <?= escapeAdmin($product['category']) ?>
                                     </span>
+
                                 </div>
 
                                 <div class="product-details">
@@ -367,6 +133,7 @@ $csrfToken = sopheaCsrfToken();
                                 </div>
 
                             </a>
+
                         </li>
 
                     <?php endforeach; ?>
@@ -378,6 +145,8 @@ $csrfToken = sopheaCsrfToken();
         </section>
 
     </main>
+
+    <?php include __DIR__ . '/../../parts/admin-footer.php'; ?>
 
 </body>
 </html>
