@@ -1,0 +1,459 @@
+/* ========================================
+   SOPHEA — ADMINISTRATION
+   ======================================== */
+
+:root {
+    --admin-ivory: #F4EFE7;
+    --admin-charcoal: #24211D;
+    --admin-white: #FFFFFF;
+    --admin-border: #DEDAD4;
+    --admin-muted: #77736F;
+    --admin-accent: #78604C;
+    --admin-error: #A13B32;
+}
+
+/* GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--admin-ivory);
+    color: var(--admin-charcoal);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER AND NAVIGATION */
+
+body:not(.sophea-users-page) .navbar,
+.admin-header {
+    background: var(--admin-charcoal);
+    color: var(--admin-ivory);
+    padding: 25px 40px;
+}
+
+body:not(.sophea-users-page) .navbar h1,
+.admin-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 5px;
+}
+
+body:not(.sophea-users-page) .nav,
+.admin-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+body:not(.sophea-users-page) .nav a,
+.admin-nav a,
+.logout-button {
+    color: var(--admin-ivory);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+body:not(.sophea-users-page) .nav a:hover,
+.admin-nav a:hover,
+.logout-button:hover {
+    text-decoration: underline;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.logout-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* PAGE LAYOUT */
+
+body:not(.sophea-users-page) .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 30px;
+}
+
+.page-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 400;
+    margin: 0 0 15px;
+}
+
+.page-description {
+    color: var(--admin-muted);
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.admin-grid .card {
+    background: var(--admin-white);
+    border: 1px solid var(--admin-border);
+    padding: 30px;
+}
+
+.admin-grid .card h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0 0 25px;
+}
+
+/* SHARED BUTTONS */
+
+.button,
+body.sophea-users-page a.sophea-button,
+body.sophea-users-page button.sophea-button,
+.login-container button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-height: 46px;
+    padding: 14px 28px !important;
+    background: var(--admin-charcoal) !important;
+    color: var(--admin-white) !important;
+    border: 1px solid var(--admin-charcoal) !important;
+    text-decoration: none !important;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.button:visited,
+body.sophea-users-page a.sophea-button:visited {
+    color: var(--admin-white) !important;
+}
+
+.button:hover,
+body.sophea-users-page a.sophea-button:hover,
+body.sophea-users-page button.sophea-button:hover,
+.login-container button:hover {
+    background: var(--admin-ivory) !important;
+    color: var(--admin-charcoal) !important;
+}
+
+.button-secondary,
+.button-secondary:visited {
+    background: transparent !important;
+    color: var(--admin-charcoal) !important;
+    border-color: var(--admin-border) !important;
+}
+
+.button-delete {
+    background: transparent !important;
+    color: var(--admin-error) !important;
+    border-color: var(--admin-error) !important;
+}
+
+.button-delete:hover {
+    background: var(--admin-error) !important;
+    color: var(--admin-white) !important;
+}
+
+.button:focus-visible,
+.sophea-button:focus-visible,
+.login-container button:focus-visible,
+.admin-nav a:focus-visible {
+    outline: 2px solid var(--admin-accent);
+    outline-offset: 4px;
+}
+
+/* DASHBOARD AND PRODUCT LIST */
+
+.product-section {
+    background: var(--admin-white);
+    border: 1px solid var(--admin-border);
+    margin-top: 35px;
+}
+
+.section-heading {
+    padding: 25px 30px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.product-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.product-list li {
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.product-list li:last-child {
+    border-bottom: none;
+}
+
+.product-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 30px;
+}
+
+.product-list a:hover {
+    background: #FAF8F5;
+}
+
+.admin-grid .product-list a {
+    padding: 15px 0;
+}
+
+.product-name {
+    font-weight: 600;
+}
+
+.product-category {
+    display: block;
+    color: var(--admin-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.product-details {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.product-price {
+    white-space: nowrap;
+}
+
+.edit-link {
+    color: var(--admin-accent);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* SHARED FORMS */
+
+.form-control {
+    margin-bottom: 20px;
+}
+
+.form-control label,
+.login-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--admin-muted);
+}
+
+.form-control input,
+.form-control textarea,
+.login-container input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--admin-border);
+    background: #F7F5F1;
+    color: var(--admin-charcoal);
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 0;
+}
+
+.form-control textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-control input:focus,
+.form-control textarea:focus,
+.login-container input:focus {
+    outline: 1px solid var(--admin-accent);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+/* USER MANAGEMENT */
+
+.sophea-users-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.sophea-users-page .form-grid .form-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sophea-users-page .form-grid input {
+    width: 100%;
+}
+
+.sophea-users-page .sophea-button {
+    margin: 12px 0 20px;
+}
+
+/* LOGIN PAGE */
+
+body.sophea-login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 48px 36px;
+    background: #FFFDF9;
+    border: 1px solid var(--admin-border);
+    text-align: center;
+}
+
+.login-container .brand {
+    margin: 0 0 12px;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 8px;
+}
+
+.login-container .subtitle {
+    margin: 0 0 40px;
+    color: var(--admin-muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.login-container label {
+    text-align: left;
+}
+
+.login-container input {
+    height: 48px;
+}
+
+.login-container button {
+    width: 100% !important;
+    margin-top: 22px;
+}
+
+.login-container .footer {
+    margin-top: 30px;
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+/* MESSAGES */
+
+.message {
+    padding: 20px 30px;
+    color: var(--admin-muted);
+}
+
+.error {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #F8E9E6;
+    color: var(--admin-error);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body:not(.sophea-users-page) .container {
+        padding: 35px 20px;
+    }
+
+    .admin-grid .card {
+        padding: 25px;
+    }
+
+    .page-title {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    body:not(.sophea-users-page) .navbar,
+    .admin-header {
+        padding: 25px 20px;
+    }
+
+    body:not(.sophea-users-page) .nav,
+    .admin-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .product-list a {
+        padding: 20px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sophea-users-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.sophea-users-page a.sophea-button,
+    body.sophea-users-page button.sophea-button {
+        width: 100% !important;
+    }
+}
