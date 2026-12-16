@@ -58,8 +58,7 @@
 							</div>
 
 							<div class="flex-stretch"></div>
-
-							<!-- right: select, stays its natural size -->
+							
 							<div class="flex-none">
 								<div class="form-select">
 									<select class="js-sort">

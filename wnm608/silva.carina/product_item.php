@@ -13,8 +13,6 @@ if (empty($products)) {
 
 $product = $products[0] ?? null;
 
-// print_p($product);
-
 if (!empty($product)) {
    $images = explode (",", $product->images); 
    $image_elements = array_reduce($images, function($r,$o){

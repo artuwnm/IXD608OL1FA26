@@ -20,32 +20,19 @@ $cart = getCart();
         <h2>Your cart</h2>
         <?php if (count($cart_items)) { ?>
             <div class="grid gap">
-                <!-- CART ITEMS -->
                 <div class="col-xs-12 col-lg-7">
                     <div class="card">
                         <div class="card-section">
                             <h4>Your ritual essentials.</h4>
-                            <small>
-                                <?= array_reduce($cart, function($r, $o) {
-                                    return $r + $o->amount;
-                                }, 0) ?>
-                                items in your cart
-                            </small>
+                            <small> <?= array_reduce($cart, function($r, $o) { return $r + $o->amount; }, 0) ?> items in your cart</small>
                         </div>
-                        <?= array_reduce(
-                            $cart_items,
-                            'cartListTemplate',
-                            ''
-                        ) ?>
+                        <?= array_reduce($cart_items,'cartListTemplate','') ?>
                         <div class="card-section">
-                            <a href="product_list.php">
-                                &larr; Continue shopping
-                            </a>
+                            <a href="product_list.php">&larr; Continue shopping</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- ORDER SUMMARY -->
                 <div class="col-xs-12 col-lg-5">
                     <div class="card">
                         <h3>Order summary</h3>
@@ -56,31 +43,20 @@ $cart = getCart();
 
         <?php } else { ?>
 
-            <!-- EMPTY CART -->
-
             <div class="card">
                 <div class="card-section">
                     <h3>Good hair days await.</h3>
-                    <p>
-                        Your cart is empty, but your next
-                        ritual is waiting to be discovered.
-                    </p>
+                    <p> Your cart is empty, but your next ritual is waiting to be discovered.</p>
                 </div>
 
                 <div class="card-section">
-                    <a href="product_list.php" class="form-button">
-                        Explore the collection
-                    </a>
-
+                    <a href="product_list.php" class="form-button"> Explore the collection</a>
                 </div>
             </div>
 
-            <!-- PRODUCT DISCOVERY -->
-
             <h3>Start with a little restoration.</h3>
-            <p>
-                Give your hair a little extra love.
-            </p>
+            <p>Give your hair a little extra love.</p>
+            
             <?php recommendedCollection("restore"); ?>
         <?php } ?>
     </div>

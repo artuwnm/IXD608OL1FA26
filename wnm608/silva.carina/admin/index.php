@@ -162,7 +162,6 @@ try {
             exit;
 
         case 'delete':
-            // delete only runs from the Delete form (POST), never from a plain link
             if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                 header("location:{$_SERVER['PHP_SELF']}");
                 exit;
@@ -177,7 +176,6 @@ try {
 } catch(PDOException $e) {
         die($e->getMessage());
     }
-
 
 
 function productListItem($r, $o) {
@@ -201,10 +199,7 @@ HTML;
 
 function showProductPage($o) {
 
-    // "new" stays a word; anything else is forced to a number
     $id = $_GET['id'] == "new" ? "new" : (int)$_GET['id'];
-
-    // escape every field once, so quotes in a title can't break the form
     $o = (object)array_map(fn($v) => htmlspecialchars((string)$v, ENT_QUOTES), (array)$o);
 
     $is_new  = $id === "new";
@@ -219,7 +214,6 @@ function showProductPage($o) {
     $featuredchecked = $o->is_featured == 1 ? "checked" : "";
     $badge_value     = $o->badge;
 
-    // top bar: sample data (new) / view (edit)
     $sample_item = "";
     if ($is_new) {
         $sample_link = $is_demo
@@ -229,27 +223,22 @@ function showProductPage($o) {
     }
 
     $site_root = dirname(dirname($_SERVER['PHP_SELF']));   // /csilva20/wnm608/silva.carina
-
     $view_item = $is_new ? "" :
         "<li><a href='$site_root/product_item.php?id=$id' target='_blank' rel='noopener'>View product</a></li>";
-
     $banner = $is_demo
         ? "<div class='card medium'><small>Sample data loaded. This product has not been saved.</small></div>"
         : "";
-
     $thumb = $o->thumb_image_url !== ""
         ? "<img src='img/$o->thumb_image_url' alt='$o->title'>"
         : "<small class='form-text-helper'>No thumbnail yet</small>";
 
     $url_value = $o->handle !== "" ? "https://curlsandcoil.com/products/$o->handle" : "";
-
     $images = array_reduce(explode(",", $o->images), function($r, $img) {
         $img = trim($img);
         if ($img == "") return $r;
         return $r. "<img src='img/$img'>";
     }, "");
 
-    // delete lives in its own card, away from Save (only when editing)
     $danger = "";
     if (!$is_new) {
         $danger = <<<HTML
@@ -260,7 +249,6 @@ function showProductPage($o) {
                 <button type="submit" form="delete-form" class="form-button"
                     onclick="return confirm('Delete this product? This cannot be undone.')">Delete product</button>
             </div>
-
 HTML;
     }
 
@@ -315,9 +303,6 @@ HTML;
             </div>
         </div>
 
-
-        <!-- Pricing -->
-
         <div class="card">
 
             <h4>Pricing</h4>
@@ -340,9 +325,6 @@ HTML;
             </div>
 
         </div>
-
-
-        <!-- Product Details -->
 
         <div class="card">
 
@@ -378,9 +360,6 @@ HTML;
 
         </div>
 
-
-        <!-- Search Engine Listing -->
-
         <div class="card">
 
             <h4>Search Engine Listing</h4>
@@ -413,9 +392,6 @@ HTML;
 
 HTML;
 
-
-
-
     $sidebar = <<<HTML
 
         <div class="card">
@@ -442,7 +418,6 @@ HTML;
                     <div class="flex-stretch"></div>
                 </div>
             </div>
-
         </div>
 
         <div class="card">
@@ -469,7 +444,6 @@ HTML;
                     placeholder="volume, curl-definition, silicone-free">
 
             </div>
-
         </div>
 
         <div class="card">
@@ -508,7 +482,6 @@ HTML;
                 <small>Leave blank to hide the badge.</small>
             </div>
         </div>
-
 HTML;
 
 

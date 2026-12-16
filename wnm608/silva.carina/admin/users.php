@@ -14,10 +14,6 @@ $empty_user = (object)[
 ]; 
 
 
-//file_put_contents json_encode explore $_POST 
-// CRUD, Create Read Update Delete 
-
-
 if(isset($_GET['action'])) {
 	switch ($_GET['action']) {
 		case 'update':
@@ -37,8 +33,6 @@ if(isset($_GET['action'])) {
 			$empty_user->classes =  explode(", ", $_POST['user-classes']);
 
 			$id = count($users); 
-
-
 			$users[] = $empty_user; 
 
 			file_put_contents($filename, json_encode($users));
@@ -83,30 +77,30 @@ echo <<<HTML
 
 		<form method="post" action="{$_SERVER['PHP_SELF']}?id=$id&action=$createorupdate">
 
-			<h2> $addoredit User </h2>
-			<div class="form-control">
-				<div>
-					<label class="form-label" for="user-name">Name</label>
-					<input class="form-input" name="user-name" id="user-name" type="text" value="$user->name" placeholder="Enter User First and Last name">
+				<h2> $addoredit User </h2>
+				<div class="form-control">
+					<div>
+						<label class="form-label" for="user-name">Name</label>
+						<input class="form-input" name="user-name" id="user-name" type="text" value="$user->name" placeholder="Enter User First and Last name">
+					</div>
 				</div>
-			</div>
 
-			<div class=form-control>
-				<div class="form-select">
-					<label class="form-label" for="user-type">User Type</label>
-					<select class="form-select" name="user-type" id="user-type" type="select"> $typeOptions </select>
+				<div class=form-control>
+					<div class="form-select">
+						<label class="form-label" for="user-type">User Type</label>
+						<select class="form-select" name="user-type" id="user-type" type="select"> $typeOptions </select>
+					</div>
 				</div>
-			</div>
 
-			<div class="form-control">
-				<label class="form-label" for="user-email">Email address</label>
-				<input class="form-input" name="user-email" id="user-email" type="email" value="$user->email" placeholder="Enter User Email">
+				<div class="form-control">
+					<label class="form-label" for="user-email">Email address</label>
+					<input class="form-input" name="user-email" id="user-email" type="email" value="$user->email" placeholder="Enter User Email">
 
-				 <!-- Need to adjust to make dynamic -->
-				<small class="form-text-vaild"> &#10003; Looks Good!</small>
-			</div>
+					 <!-- Need to adjust to make dynamic -->
+					<small class="form-text-vaild"> &#10003; Looks Good!</small>
+				</div>
 
-			<div class="form-control ">
+				<div class="form-control ">
 
 			            <label class="form-label" for="user-classes">Classes</label>
 			            <div class="display-flex flex-align-center">
@@ -123,15 +117,8 @@ echo <<<HTML
 			        </div>
 		</form>
 
-
-
-
-</div>
-
-
-
+	</div>
 <div>
-
 
 HTML;
 
@@ -174,15 +161,11 @@ HTML;
 
 			<?php
 
-
 			if (isset($_GET['id'])) {
-
 				showUserPage($_GET['id'] == "new" ? $empty_user : $users[$_GET['id']]);
-
 			} else {
 
 			?>
-
 			<nav class="nav">
 				<ul>
 					<?php
@@ -195,15 +178,9 @@ HTML;
 					?>
 				</ul>
 			</nav>
-
 			<?php } ?>
-
-			
-
 		</div>
 	</div>
-
-	
 </body>
 
 </html>
