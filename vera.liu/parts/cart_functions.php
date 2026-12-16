@@ -46,7 +46,7 @@ function cartItemsFromDatabase($conn) {
     $items = [];
     foreach (getCart() as $key => $entry) {
         $id = (int)$entry['id'];
-        $stmt = $conn->prepare('SELECT id, name, price FROM products WHERE id = ?');
+        $stmt = $conn->prepare('SELECT id, name, price, thumbnail FROM products WHERE id = ?');
         $stmt->bind_param('i', $id);
         $stmt->execute();
         $product = $stmt->get_result()->fetch_assoc();

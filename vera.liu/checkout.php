@@ -81,6 +81,29 @@ include __DIR__ . '/parts/header.php';
                 >
             </p>
 
+
+            <!-- Order Summary -->
+            <h2>Order Summary</h2>
+
+            <?php foreach ($items as $item): ?>
+                <div style="display:flex; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid #ddd;">
+                    <img
+                        src="images/products/<?= rawurlencode(basename($item['thumbnail'] ?? '')) ?>"
+                        alt="<?= htmlspecialchars($item['name']) ?>"
+                        style="width:80px; height:80px; object-fit:cover;"
+                    >
+                    <div>
+                        <strong><?= htmlspecialchars($item['name']) ?></strong>
+                        <p>Quantity: <?= $item['amount'] ?></p>
+                        <p>$<?= number_format($item['price'], 2) ?> each</p>
+                        <p>Item Total: $<?= number_format($item['total'], 2) ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+
+            <p>Subtotal: $<?= number_format($totals['subtotal'], 2) ?></p>
+            <p>Taxes: $<?= number_format($totals['tax'], 2) ?></p>
+
             <!-- Order Total -->
             <p>
                 <strong>
