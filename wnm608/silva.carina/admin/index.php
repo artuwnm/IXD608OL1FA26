@@ -1,9 +1,31 @@
-
 <?php
 
 include "../lib/php/functions.php";
 
 $empty_product = (object)[
+    "id" => "",
+    "sku" => "",
+    "handle" => "",
+    "url" => "",
+    "title" => "",
+    "description" => "",
+    "instructions" => "",
+    "category" => "",
+    "collection" => "",
+    "tags" => "",
+    "size" => "",
+    "price" => "",
+    "compare_at_price" => "",
+    "status" => "draft",
+    "is_featured" => 0,
+    "badge" => "",
+    "thumb_image_url" => "",
+    "images" => "",
+    "seo_title" => "",
+    "meta_description" => ""
+];
+
+$demo_product = (object)[
     "id" => "",
     "sku" => "CC-SHP-004",
     "handle" => "bounce-volumizing-mousse",
@@ -15,10 +37,10 @@ $empty_product = (object)[
     "collection" => "Shape / Define every coil.",
     "tags" => "volume, body, oat-protein, flaxseed, aloe, panthenol, aerosol-free, silicone-free, small-batch, 2c-4c",
     "size" => "8 oz",
-    "price" => "$28.00",
-    "compare_at_price" => "26.00",
+    "price" => "28.00",
+    "compare_at_price" => "32.00",
     "status" => "draft",
-    "is_featured" => "1",
+    "is_featured" => "0",
     "badge" => "",
     "thumb_image_url" => "bounce-placeholder.png",
     "images" => "",
@@ -75,14 +97,13 @@ try {
                 $_POST['product-sku'],
                 $_POST['product-url'],
                 $_POST['product-handle'],
-               isset($_POST['product-status']) ? "active" : "draft",
-               isset($_POST['product-is_featured']) ? 1 : 0,
-               $_POST['product-meta_description'],
-               $_GET['id']
-
+                isset($_POST['product-status']) ? "active" : "draft",
+                isset($_POST['product-is_featured']) ? 1 : 0,
+                $_POST['product-meta_description'],
+                (int)$_GET['id']
             ]);
-            header("location:{$_SERVER['PHP_SELF']}?id={$_GET['id']}");
-            break;
+            header("location:{$_SERVER['PHP_SELF']}?id=" . (int)$_GET['id']);
+            exit;
 
         case 'create':
             $statement = $conn->prepare("INSERT INTO 
@@ -138,13 +159,18 @@ try {
             $id = $conn->lastInsertId();
 
             header("location:{$_SERVER['PHP_SELF']}?id=$id");
-            break;
+            exit;
 
         case 'delete':
+            // delete only runs from the Delete form (POST), never from a plain link
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header("location:{$_SERVER['PHP_SELF']}");
+                exit;
+            }
             $statement = $conn->prepare("DELETE FROM `products` WHERE id=?");
-            $statement->execute([$_GET['id']]);
+            $statement->execute([(int)$_GET['id']]);
             header("location:{$_SERVER['PHP_SELF']}");
-            break;
+            exit;
 
     } 
 
@@ -175,22 +201,68 @@ HTML;
 
 function showProductPage($o) {
 
-    $id = $_GET['id'];
-    $addoredit = $id == "new" ? "Add" : "Edit";
-    $createorupdate = $id == "new" ? "create" : "update";
+    // "new" stays a word; anything else is forced to a number
+    $id = $_GET['id'] == "new" ? "new" : (int)$_GET['id'];
 
-    $statuschecked = $o->status == "active" ? "checked" : "";
+    // escape every field once, so quotes in a title can't break the form
+    $o = (object)array_map(fn($v) => htmlspecialchars((string)$v, ENT_QUOTES), (array)$o);
+
+    $is_new  = $id === "new";
+    $is_demo = $is_new && ($_GET['demo'] ?? '') === "1";
+
+    $addoredit      = $is_new ? "Add" : "Edit";
+    $createorupdate = $is_new ? "create" : "update";
+    $save_label     = $is_new ? "Create product" : "Save changes";
+    $heading        = $is_new ? ($o->title !== "" ? $o->title : "New product") : $o->title;
+
+    $statuschecked   = $o->status == "active" ? "checked" : "";
     $featuredchecked = $o->is_featured == 1 ? "checked" : "";
-    $badge_value = htmlspecialchars($o->badge ?? '', ENT_QUOTES);
+    $badge_value     = $o->badge;
 
-    $images = array_reduce(explode(",", $o->images), function($r, $o) {
-        $o = trim($o);
-        if ($o == "") return $r;
-        return $r. "<img src='img/$o'>";
+    // top bar: sample data (new) / view (edit)
+    $sample_item = "";
+    if ($is_new) {
+        $sample_link = $is_demo
+            ? "<a href='{$_SERVER['PHP_SELF']}?id=new'>Clear sample data</a>"
+            : "<a href='{$_SERVER['PHP_SELF']}?id=new&amp;demo=1'>Load sample data</a>";
+        $sample_item = "<li>$sample_link</li>";
+    }
+
+    $site_root = dirname(dirname($_SERVER['PHP_SELF']));   // /csilva20/wnm608/silva.carina
+
+    $view_item = $is_new ? "" :
+        "<li><a href='$site_root/product_item.php?id=$id' target='_blank' rel='noopener'>View product</a></li>";
+
+    $banner = $is_demo
+        ? "<div class='card medium'><small>Sample data loaded. This product has not been saved.</small></div>"
+        : "";
+
+    $thumb = $o->thumb_image_url !== ""
+        ? "<img src='img/$o->thumb_image_url' alt='$o->title'>"
+        : "<small class='form-text-helper'>No thumbnail yet</small>";
+
+    $url_value = $o->handle !== "" ? "https://curlsandcoil.com/products/$o->handle" : "";
+
+    $images = array_reduce(explode(",", $o->images), function($r, $img) {
+        $img = trim($img);
+        if ($img == "") return $r;
+        return $r. "<img src='img/$img'>";
     }, "");
 
-    $delete = $id == "new" ? "" :
-        "<a href='{$_SERVER['PHP_SELF']}?id=$id&action=delete'>Delete</a>";
+    // delete lives in its own card, away from Save (only when editing)
+    $danger = "";
+    if (!$is_new) {
+        $danger = <<<HTML
+
+            <div class="card">
+                <h4>Delete product</h4>
+                <p class="form-text-invaild">This permanently removes the product from your store.</p>
+                <button type="submit" form="delete-form" class="form-button"
+                    onclick="return confirm('Delete this product? This cannot be undone.')">Delete product</button>
+            </div>
+
+HTML;
+    }
 
     $display = <<<HTML
 
@@ -198,11 +270,11 @@ function showProductPage($o) {
             <h4>Product Information</h4>
             <div class="form-control">
                 <label class="form-label" for="product-title">Title</label>
-                <input class="form-input" name="product-title" id="product-title" type="text" value="$o->title" placeholder="Enter Product Title">
+                <input class="form-input" name="product-title" id="product-title" type="text" value="$o->title" placeholder="e.g. Bounce | Volumizing Mousse">
             </div>
             <div class="form-control">
                 <label class="form-label" for="product-description">Description</label>
-                <textarea class="form-input" id="product-description" name="product-description" placeholder="Product Description">$o->description</textarea>
+                <textarea class="form-input" id="product-description" name="product-description" placeholder="Describe the formula, benefits and key ingredients.">$o->description</textarea>
             </div>
         </div>
 
@@ -215,24 +287,23 @@ function showProductPage($o) {
 
                     <div class="form-control">
                         <label class="form-label" for="product-thumb_image_url">Thumbnail file name</label>
-                        <input class="form-input small" name="product-thumb_image_url" id="product-thumb_image_url" type="text" value="$o->thumb_image_url" placeholder="ProductName_Thumbnail.png">
+                        <input class="form-input small" name="product-thumb_image_url" id="product-thumb_image_url" type="text" value="$o->thumb_image_url" placeholder="product-thumbnail.png">
                     </div>
 
                     <div class="form-control">
                         <label class="form-label">Thumbnail Image</label>
                         <div class="admin-media-images">
-                            <img src="img/$o->thumb_image_url" alt="$o->title">
+                            $thumb
                         </div>
                     </div>
 
-                   
                 </div>
 
                 <div class="col-xs-12 col-md-7">
 
                     <div class="form-control">
                         <label class="form-label" for="product-images">Supporting Images Urls</label>
-                        <input class="form-input small" name="product-images" id="product-images" type="text" value="$o->images" placeholder="lifestyleImage001.png,lifestyleImage002.png,lifestyleImage003.png">
+                        <input class="form-input small" name="product-images" id="product-images" type="text" value="$o->images" placeholder="image-01.png,image-02.png,image-03.png">
                     </div>
 
                     <div class="form-control">
@@ -240,9 +311,6 @@ function showProductPage($o) {
                         <div class="admin-media-images">$images</div>
                     </div>
 
-                    
-
-        
                 </div>
             </div>
         </div>
@@ -257,7 +325,7 @@ function showProductPage($o) {
                 <div class="col-xs-12 col-md-6">
                     <div class="form-control">
                         <label class="form-label" for="product-price">Price</label>
-                        <input class="form-input " name="product-price" id="product-price" type="text" value="$o->price" placeholder="&dollar;0.00">
+                        <input class="form-input " name="product-price" id="product-price" type="text" value="$o->price" placeholder="0.00">
                     </div>
                 </div>
 
@@ -265,7 +333,7 @@ function showProductPage($o) {
 
                     <div class="form-control">
                         <label class="form-label" for="product-compare_at_price">Compare-at Price</label>
-                        <input class="form-input " name="product-compare_at_price" id="product-compare_at_price" type="text" value="$o->compare_at_price" placeholder="&dollar;0.00">
+                        <input class="form-input " name="product-compare_at_price" id="product-compare_at_price" type="text" value="$o->compare_at_price" placeholder="Optional original price">
                     </div>
                 </div>
 
@@ -286,7 +354,7 @@ function showProductPage($o) {
 
                     <div class="form-control">
                         <label class="form-label" for="product-sku">SKU</label>
-                        <input class="form-input " name="product-sku" id="product-sku" type="text" value="$o->sku" placeholder="XX-XXX-000">
+                        <input class="form-input " name="product-sku" id="product-sku" type="text" value="$o->sku" placeholder="CC-SHP-000">
                     </div>
 
                 </div>
@@ -295,7 +363,7 @@ function showProductPage($o) {
 
                     <div class="form-control">
                         <label class="form-label" for="product-size">Size</label>
-                        <input class="form-input " name="product-size" id="product-size" type="text" value="$o->size" placeholder="&dollar;0.00">
+                        <input class="form-input " name="product-size" id="product-size" type="text" value="$o->size" placeholder="e.g. 8 oz">
                     </div>
 
                 </div>
@@ -303,9 +371,9 @@ function showProductPage($o) {
             </div>
 
             <div class="form-control">
-                <label class="form-label">Instructions</label>
+                <label class="form-label" for="product-instructions">Instructions</label>
                 <textarea class="form-input" name="product-instructions"
-                    id="product-instructions">$o->instructions</textarea>
+                    id="product-instructions" placeholder="How should this product be used?">$o->instructions</textarea>
             </div>
 
         </div>
@@ -319,26 +387,26 @@ function showProductPage($o) {
 
             <div class="form-control">
                 <label class="form-label" for="product-seo_title">SEO Title</label>
-                <input class="form-input " name="product-seo_title" id="product-seo_title" type="text" value="$o->seo_title" placeholder="Page Title">
+                <input class="form-input " name="product-seo_title" id="product-seo_title" type="text" value="$o->seo_title" placeholder="Product name | Clay &amp; Coil">
             </div>
 
             <div class="form-control">
                 <label class="form-label" for="product-meta_description">Meta Description</label>
 
-                <textarea class="form-input" id="product-meta_description" name="product-meta_description" placeholder="Page Description">$o->meta_description</textarea>
+                <textarea class="form-input" id="product-meta_description" name="product-meta_description" placeholder="Briefly describe the product for search engines.">$o->meta_description</textarea>
             </div>
 
             <hr>
 
             <div class="form-control">
                 <label class="form-label" for="product-handle"> Product Handle</label>
-                <input class="form-input " name="product-handle" id="product-handle" type="text" value="$o->handle" placeholder="">
+                <input class="form-input " name="product-handle" id="product-handle" type="text" value="$o->handle" placeholder="product-name">
             </div>
 
             <div class="form-control">
-                <label class="form-label">URL</label>
+                <label class="form-label" for="product-url">URL</label>
                 <div>$o->url</div>
-                <input class="form-input " name="product-url" id="product-url" type="text" value="https://curlsandcoil.com/products/$o->handle" placeholder="">
+                <input class="form-input " name="product-url" id="product-url" type="text" value="$url_value" placeholder="Filled in from the handle">
             </div>
 
         </div>
@@ -383,21 +451,22 @@ HTML;
 
             <div class="form-control">
                 <label class="form-label" for="product-category">Category</label>
-                <input class="form-input small" name="product-category" id="product-category" type="text" value="$o->category" placeholder="Category">
+                <input class="form-input small" name="product-category" id="product-category" type="text" value="$o->category" placeholder="e.g. Mousse">
             </div>
 
             <div class="form-control">
                 <label class="form-label" for="product-collection">Collection</label>
-                <input class="form-input small" name="product-collection" id="product-collection" type="text" value="$o->collection" placeholder="ProductName_Thumbnail.png">
+                <input class="form-input small" name="product-collection" id="product-collection" type="text" value="$o->collection" placeholder="e.g. Shape / Define every coil.">
             </div>
 
             <div class="form-control">
-                <label class="form-label">Tags</label>
+                <label class="form-label" for="product-tags">Tags</label>
                 <input class="form-input"
                     name="product-tags"
                     id="product-tags"
                     type="text"
-                    value="$o->tags">
+                    value="$o->tags"
+                    placeholder="volume, curl-definition, silicone-free">
 
             </div>
 
@@ -434,13 +503,8 @@ HTML;
             </div>
 
             <div class="form-control">
-
-                
-            </div>
-
-            <div class="form-control">
                 <label class="form-label" for="product-badge"> Custom badge</label>
-                <input class="form-input" name="product-badge" id="product-badge" type="text" value="$badge_value" placeholder="e.g. Bestseller"maxlength="32">
+                <input class="form-input" name="product-badge" id="product-badge" type="text" value="$badge_value" placeholder="e.g. New Arrival" maxlength="32">
                 <small>Leave blank to hide the badge.</small>
             </div>
         </div>
@@ -450,16 +514,18 @@ HTML;
 
     $form = <<<HTML
 
-        <form method="post" action="{$_SERVER['PHP_SELF']}?id=$id&action=$createorupdate">
+        <form method="post" action="{$_SERVER['PHP_SELF']}?id=$id&amp;action=$createorupdate">
 
             <nav class="card">
-            	<div class="display-flex">
-            		<div class="flex-none"><a href="{$_SERVER['PHP_SELF']}">Back</a></div>
-            		<div class="flex-stretch"></div>
-            		<div class="flex-none"><div class="form-control"> $delete</div></div>
-            		<div class="flex-none"><input class="form-button" type="submit" value="Save"></div>
-            	</div>
+                <div class="display-flex flex-align-center">
+                    <div class="flex-none"><a href="{$_SERVER['PHP_SELF']}">&larr; Back</a></div>
+                    <div class="flex-stretch"></div>
+                    <div class="nav nav-flex flex-none"><ul>$sample_item $view_item</ul></div>
+                    <div class="flex-none"><input class="form-button" type="submit" value="$save_label"></div>
+                </div>
             </nav>
+
+            $banner
 
             <div class="card">
                 <div class="grid gap">
@@ -467,7 +533,7 @@ HTML;
                         <div class="form-label">
                             $addoredit Product
                         </div>
-                        <h2>$o->title</h2>
+                        <h2>$heading</h2>
                     </div>
                 </div>
             </div>
@@ -476,7 +542,12 @@ HTML;
                 <div class="col-xs-12 col-md-8">$display</div>
                 <aside class="col-xs-12 col-md-4">$sidebar</aside>
             </div>
+
+            $danger
+
         </form>
+
+        <form id="delete-form" method="post" action="{$_SERVER['PHP_SELF']}?id=$id&amp;action=delete"></form>
 
 HTML;
 
@@ -540,11 +611,23 @@ HTML;
 
         if (isset($_GET['id'])) {
 
-            showProductPage(
-                $_GET['id'] == "new" ?
-                    $empty_product :
-                    makeQuery(makeConn(), "SELECT * FROM `products` WHERE `id`=".(int)$_GET['id'])[0]
-            );
+            if ($_GET['id'] == "new") {
+
+                showProductPage(
+                    ($_GET['demo'] ?? '') === "1" ? $demo_product : $empty_product
+                );
+
+            } else {
+
+                $result = makeQuery(makeConn(), "SELECT * FROM `products` WHERE `id`=".(int)$_GET['id']);
+
+                if ($result) {
+                    showProductPage($result[0]);
+                } else {
+                    echo "<div class='card'><h3>Product not found.</h3>
+                          <a href='{$_SERVER['PHP_SELF']}'>Back to product list</a></div>";
+                }
+            }
 
         } else {
 
