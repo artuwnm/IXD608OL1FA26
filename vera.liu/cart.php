@@ -1,5 +1,5 @@
 <?php
-// Cart Page - Module 11
+// Cart Page - Module 14 Final Polish
 
 // Get cart functions and database connection
 require __DIR__ . '/parts/cart_functions.php';
@@ -15,7 +15,26 @@ $totals = cartTotals($items);
 include __DIR__ . '/parts/header.php';
 ?>
 
-<main>
+<style>
+    /* Cart button alignment */
+    .cart-page .product-card form {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .cart-page .product-card input[type="submit"] {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+</style>
+
+<main class="cart-page">
 
     <!-- Cart Header -->
     <section class="hero">

@@ -126,7 +126,7 @@ $products = $conn->query(
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: "Inter", sans-serif;
     background: #f7f5f1;
     color: #222;
 }
@@ -235,6 +235,7 @@ textarea {
     color: #9c3434;
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 </head>
 
 <body>

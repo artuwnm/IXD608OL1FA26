@@ -238,3 +238,23 @@ header h1 a {
     }
 }
 
+
+/* Homepage featured product cards */
+.featured-grid .product-card {
+    padding: 0 0 24px;
+    overflow: hidden;
+}
+
+.featured-grid .product-card img {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin: 0 0 20px;
+}
+
+.featured-grid .product-card h3,
+.featured-grid .product-card p {
+    padding-left: 20px;
+    padding-right: 20px;
+}
