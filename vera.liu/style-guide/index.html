@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUNE Style Guide</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 60px 8%;
+            font-family: "Inter", sans-serif;
+            color: #222;
+            background: #f7f5f1;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-top: 60px;
+            margin-bottom: 24px;
+        }
+
+        h3 {
+            font-size: 24px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #222;
+        }
+
+
+        /* TABLE OF CONTENTS */
+
+        .toc {
+            line-height: 2;
+        }
+
+
+        /* COLORS */
+
+        .color-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .color-box {
+            width: 150px;
+        }
+
+        .swatch {
+            height: 100px;
+            border: 1px solid #ddd;
+        }
+
+        .dark {
+            background: #222222;
+        }
+
+        .warm-white {
+            background: #f7f5f1;
+        }
+
+        .soft-beige {
+            background: #f3f1ed;
+        }
+
+        .taupe {
+            background: #ddd8d0;
+        }
+
+
+        /* TYPOGRAPHY */
+
+        .sample-heading {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 42px;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .sample-body {
+            font-family: "Inter", sans-serif;
+            font-size: 16px;
+        }
+
+
+        /* TEXT STYLE SAMPLES */
+
+        .text-style-samples h1 {
+            margin: 0 0 24px;
+        }
+
+        .text-style-samples h2 {
+            margin: 0 0 20px;
+        }
+
+        .text-style-samples h3 {
+            margin: 0 0 16px;
+        }
+
+        .text-style-samples p {
+            margin: 0;
+        }
+
+
+        /* BUTTONS */
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            margin-top: 10px;
+            margin-right: 8px;
+            background: #222;
+            color: #fff;
+            border: 1px solid #222;
+            text-decoration: none;
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: #222;
+        }
+
+
+        /* NAVIGATION */
+
+        .nav-sample {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .nav-sample a {
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-sample a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* PRODUCT CARDS */
+
+        .product-row {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            width: 260px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-card h3 {
+            margin-top: 14px;
+            margin-bottom: 4px;
+        }
+
+        .product-card p {
+            margin-top: 0;
+            font-size: 14px;
+        }
+
+
+        /* OVERLAY */
+
+        .overlay-sample {
+            position: relative;
+            width: 520px;
+            max-width: 100%;
+        }
+
+        .overlay-sample img {
+            width: 100%;
+            display: block;
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 48%;
+            right: 8%;
+            transform: translateY(-50%);
+            width: 38%;
+            text-align: left;
+            color: #222;
+        }
+
+        .overlay-text h3 {
+            font-size: 32px;
+            margin: 0 0 8px;
+        }
+
+        .overlay-text p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+
+        /* FORMS */
+
+        .form-intro {
+            max-width: 620px;
+            margin-bottom: 36px;
+        }
+
+        .form-example {
+            width: 520px;
+            max-width: 100%;
+            margin-bottom: 36px;
+        }
+
+        .form-subheading {
+            margin-top: 36px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #ddd8d0;
+            background: #fff;
+            color: #222;
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #222;
+        }
+
+        .form-input::placeholder {
+            color: #888;
+        }
+
+
+        /* MONEY */
+
+        .money-field {
+            position: relative;
+        }
+
+        .money-field span {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .money-field .form-input {
+            padding-left: 30px;
+        }
+
+
+        /* CHECKBOXES */
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .checkbox-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: #222;
+        }
+
+
+        /* WARNING + ALERT */
+
+        .input-warning {
+            border-color: #9b7653;
+        }
+
+        .input-alert {
+            border-color: #8a4f4f;
+        }
+
+        .message {
+            margin-top: 7px;
+            margin-bottom: 0;
+            font-size: 13px;
+        }
+
+        .warning-text {
+            color: #7c6046;
+        }
+
+        .alert-text {
+            color: #8a4f4f;
+        }
+
+
+        /* HERO FORM */
+
+        .hero-form {
+            width: 700px;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 48px;
+            background: #f3f1ed;
+        }
+
+        .hero-form h3 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        .hero-form p {
+            max-width: 480px;
+            margin: 0 0 24px;
+            color: #555;
+        }
+
+        .hero-input-row {
+            display: flex;
+            gap: 10px;
+            max-width: 520px;
+        }
+
+        .hero-input-row .form-input {
+            flex: 1;
+        }
+
+        .hero-input-row .button {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 40px 6%;
+            }
+
+            .hero-input-row {
+                flex-direction: column;
+            }
+
+            .hero-form {
+                padding: 32px 24px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <h1>LUNE Style Guide</h1>
+
+    <p>
+        A simple visual system for a modern pearl jewelry brand.
+    </p>
+
+
+    <h2>Table of Contents</h2>
+
+    <ul class="toc">
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#text">Text Styles</a></li>
+        <li><a href="#sizing">Sizing</a></li>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#navigation">Navigation</a></li>
+        <li><a href="#product-cards">Product Cards</a></li>
+        <li><a href="#overlay">Overlay</a></li>
+        <li><a href="#forms">Forms</a></li>
+    </ul>
+
+
+    <h2 id="colors">Colors</h2>
+
+    <div class="color-row">
+
+        <div class="color-box">
+            <div class="swatch dark"></div>
+            <p>Dark<br>#222222</p>
+        </div>
+
+        <div class="color-box">
+            <div class="swatch warm-white"></div>
+            <p>Warm White<br>#F7F5F1</p>
+        </div>
+
+        <div class="color-box">
+            <div class="swatch soft-beige"></div>
+            <p>Soft Beige<br>#F3F1ED</p>
+        </div>
+
+        <div class="color-box">
+            <div class="swatch taupe"></div>
+            <p>Light Taupe<br>#DDD8D0</p>
+        </div>
+
+    </div>
+
+
+    <h2 id="typography">Typography</h2>
+
+    <p class="sample-heading">
+        Cormorant Garamond
+    </p>
+
+    <p>
+        Used for headings and major titles.
+    </p>
+
+    <p class="sample-body">
+        Inter — Used for body copy, navigation, buttons, and forms.
+    </p>
+
+
+    <h2 id="text">Text Styles</h2>
+
+    <div class="text-style-samples">
+
+        <h1>Heading 1</h1>
+
+        <h2>Heading 2</h2>
+
+        <h3>Heading 3</h3>
+
+        <p>
+            This is an example of body text used throughout the LUNE website.
+            It is simple, readable, and designed for everyday content.
+        </p>
+
+    </div>
+
+
+    <h2 id="sizing">Sizing</h2>
+
+    <p><strong>Hero Heading:</strong> 48px</p>
+    <p><strong>Section Heading:</strong> 32px</p>
+    <p><strong>Body:</strong> 16px</p>
+    <p><strong>Standard Gap:</strong> 24px</p>
+    <p><strong>Section Spacing:</strong> 70–100px</p>
+
+
+    <h2 id="buttons">Buttons</h2>
+
+    <a href="#" class="button">
+        Shop Collection
+    </a>
+
+    <a href="#" class="button button-secondary">
+        Learn More
+    </a>
+
+
+    <h2 id="navigation">Navigation</h2>
+
+    <div class="nav-sample">
+        <a href="#">Shop</a>
+        <a href="#">About</a>
+        <a href="#">Journal</a>
+        <a href="#">Contact</a>
+    </div>
+
+
+    <h2 id="product-cards">Product Cards</h2>
+
+    <div class="product-row">
+
+        <div class="product-card">
+
+            <img
+                src="images/earrings.jpg"
+                alt="Baroque pearl earrings"
+            >
+
+            <h3>
+                Baroque Pearl Earrings
+            </h3>
+
+            <p>$185</p>
+
+        </div>
+
+
+        <div class="product-card">
+
+            <img
+                src="images/necklace.jpg"
+                alt="Pearl necklace"
+            >
+
+            <h3>
+                Pearl Necklace
+            </h3>
+
+            <p>$195</p>
+
+        </div>
+
+
+        <div class="product-card">
+
+            <img
+                src="images/pendant.jpg"
+                alt="Baroque pearl pendant"
+            >
+
+            <h3>
+                Baroque Pearl Pendant
+            </h3>
+
+            <p>$225</p>
+
+        </div>
+
+    </div>
+
+
+    <h2 id="overlay">Overlay</h2>
+
+    <div class="overlay-sample">
+
+        <img
+            src="images/pendant.jpg"
+            alt="Baroque pearl pendant"
+        >
+
+        <div class="overlay-text">
+
+            <h3>
+                Modern Pearls
+            </h3>
+
+            <p>
+                Designed for everyday wear.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORMS -->
+
+
+    <h2 id="forms">Forms</h2>
+
+    <p class="form-intro">
+        Form elements use simple borders, neutral colors, and clear spacing
+        to stay consistent with the LUNE visual system.
+    </p>
+
+
+    <h3 class="form-subheading">
+        Basic Input
+    </h3>
+
+    <div class="form-example">
+
+        <div class="form-group">
+
+            <label for="name">
+                Name
+            </label>
+
+            <input
+                class="form-input"
+                type="text"
+                id="name"
+                placeholder="Your name"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                class="form-input"
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+            >
+
+        </div>
+
+    </div>
+
+
+    <h3 class="form-subheading">
+        Money Input
+    </h3>
+
+    <div class="form-example">
+
+        <div class="form-group">
+
+            <label for="price">
+                Price
+            </label>
+
+            <div class="money-field">
+
+                <span>$</span>
+
+                <input
+                    class="form-input"
+                    type="text"
+                    id="price"
+                    placeholder="0.00"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <h3 class="form-subheading">
+        Checkboxes
+    </h3>
+
+    <div class="form-example">
+
+        <label class="checkbox-row">
+
+            <input type="checkbox">
+
+            Gift wrapping
+
+        </label>
+
+
+        <label class="checkbox-row">
+
+            <input type="checkbox">
+
+            Join the LUNE newsletter
+
+        </label>
+
+    </div>
+
+
+    <h3 class="form-subheading">
+        Warning
+    </h3>
+
+    <div class="form-example">
+
+        <div class="form-group">
+
+            <label for="warning-email">
+                Email
+            </label>
+
+            <input
+                class="form-input input-warning"
+                type="email"
+                id="warning-email"
+                value="vera@example"
+            >
+
+            <p class="message warning-text">
+                Please check your email address.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <h3 class="form-subheading">
+        Alert
+    </h3>
+
+    <div class="form-example">
+
+        <div class="form-group">
+
+            <label for="required-email">
+                Email
+            </label>
+
+            <input
+                class="form-input input-alert"
+                type="email"
+                id="required-email"
+                placeholder="Email address"
+            >
+
+            <p class="message alert-text">
+                This field is required.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <h3 class="form-subheading">
+        Form Buttons
+    </h3>
+
+    <div class="form-example">
+
+        <button
+            class="button"
+            type="button"
+        >
+            Submit
+        </button>
+
+        <button
+            class="button button-secondary"
+            type="button"
+        >
+            Cancel
+        </button>
+
+    </div>
+
+
+    <h3 class="form-subheading">
+        Hero Form
+    </h3>
+
+    <div class="hero-form">
+
+        <h3>
+            Stay in the LUNE
+        </h3>
+
+        <p>
+            Join our newsletter for new pieces,
+            stories, and collection updates.
+        </p>
+
+        <div class="hero-input-row">
+
+            <input
+                class="form-input"
+                type="email"
+                placeholder="Email address"
+            >
+
+            <button
+                class="button"
+                type="button"
+            >
+                Join
+            </button>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
