@@ -7,7 +7,7 @@ IXD 608 OL 1 Fall 2026 Repo
 - [Style Guide](vera.liu/style-guide/index.html)
 - [Product Administration](vera.liu/admin/products.php)
 
-## Assignment 14.1 — Final Project
+## Assignment 15.1 — Final Project
 
 - Product browsing and detail pages
 - Product search, sorting, and filtering
