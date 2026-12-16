@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width">
+
+	<title> Base Materials | CSS Styleguide</title>
+
+	<link rel="stylesheet" href="../lib/css/styleguide.css">
+	<link rel="stylesheet" href="../lib/css/gridsystem.css">
+	<link rel="stylesheet" href="../css/storetheme.css">
+
+	<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+
+
+</head>
+<body>
+
+	<header class="navbar">
+		<div class="hero-window" style="background-image: url('../img/terr.jpg')"></div>
+		
+
+		<div class="container display-flex">
+
+			<div class="flex-none">
+				<h1> Styleguide </h1>
+			</div>
+			
+			<div class="flex-stretch"></div>
+			
+			<nav class=" flex-none nav nav-pills">
+				<ul class="container display-flex">
+					<li><a href="#tableofcontents">Table of Contents</a></li>
+				</ul>
+			</nav>
+		</div>	
+	<header>
+
+	<div class="container" id="tableofcontents">
+
+		<h2>Table of Contents</h2>
+
+		<div class="card">
+			<div class="nav">
+			<ul>
+				<li><a href="#typography">Typography</a></li>
+				<div class="nav nav-flex">
+					<ul>
+						<li><a href="#headings">Headings</a></li>
+						<li><a href="#paragraphs">Paragraphs</a></li>
+					</ul>
+					
+				</div>
+				
+
+				<li><a href="#cards">Cards</a></li>
+				<li><a href="#navigation">Navigation</a></li>
+				<li><a href="#gridsystem">Grid System</a></li>
+				
+				<li><a href="#viewwindow">View Window</a></li>
+				<li><a href="#flexsystem">Flex System</a></li>
+				<li><a href="#tables">Tables</a></li>
+				<li><a href="#figures">Figures</a></li>
+				<li><a href="#forms">Forms</a></li>
+
+				<div class="nav nav-flex">
+					<ul>
+						<li><a href="#inputs">Inputs</a></li>
+						<li><a href="#labels">Labels</a></li>
+						<li><a href="#controls">Controls</a></li>
+						<li><a href="#buttons">Buttons</a></li>
+				</ul>
+					
+				</div>
+				
+			</ul>
+				
+			</div>
+
+
+		</div>
+	</div>
+
+	<div class="container" id="typography">
+
+		<h2> Typography </h2>
+
+		<div class="card" id="headings">
+			<h3>Headings</h3>
+
+			<h1>Heading - H1</h1>
+			<h2>Heading - H2</h2>
+			<h3>Heading - H3</h3>
+			<h4>Heading - H4</h4>
+			<h5>Heading - H5</h5>
+			<h6>Heading - H6</h6>
+		</div>
+
+		<div class="card" id="paragraphs">
+			<h3>Paragraphs</h3>
+
+			<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, id, quis. Quaerat qui in itaque eveniet amet dolorem dignissimos nesciunt, rem possimus ullam beatae quam doloribus quod quae quia ducimus.</p>
+			<p>Culpa, dignissimos sequi molestias, tenetur ab, reiciendis quasi fugit quo, repudiandae nulla delectus. Possimus tempora neque laudantium magnam, libero molestiae perferendis placeat ex soluta a facere quos voluptas, quidem similique.</p>
+			<p>Eum, dolorem delectus vel veniam cum, libero asperiores illum! Fuga aut, maiores totam excepturi nostrum, esse quisquam suscipit laudantium, ut repellendus nulla a, non est explicabo! Ratione voluptatem, explicabo tenetur?</p>
+		</div>
+	</div>
+
+	<div class="container" id="cards">
+		<h2> Cards</h2>
+			<div class="grid gap">
+
+				<div class="col-xs-12 col-md-4">
+					<div class="card">Card</div>
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<div class="card soft">Card Soft</div>
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<div class="card hard">Card Hard</div>
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<div class="card flat">Card Flat</div>
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<div class="card dark">Card Dark</div>
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<div class="card medium">Card Medium</div>
+				</div>
+
+			</div>
+	</div>
+
+	<div class="container" id="navigation">
+
+		<h2> Navigation </h2>
+
+		<script>
+			const makeNav = (classes='') => {
+				const links = ['home','store','about'];
+
+				let ran = Math.floor(Math.random()*links.length);
+				document.write(`
+					<div>
+						<nav class="${classes}">
+							<ul>
+							${links.reduce((r,o,i)=> {
+								return r+`<li class="${ran==i?'active':''}"><a href="#">${o}</a></li>`
+								},'')}
+							</ul>
+						</nav>
+
+					</div>
+				`);
+			}
+		</script>
+
+		<div class="card">
+			<h3>Basic Nav</h3>
+			<script>makeNav('nav')</script>
+		</div>
+
+		<div class="card">
+			<h3>Flex Nav</h3>
+			<script>makeNav('nav nav-flex')</script>
+		</div>
+
+		<div class="card">
+			<h3>Stretch Nav</h3>
+			<script>makeNav('nav nav-stretch')</script>
+		</div>
+
+		<div class="card">
+			<h3>Pills Nav</h3>
+			<script>makeNav('nav nav-pills')</script>
+		</div>
+
+		<div class="card">
+			<h3>Breadcrumb Nav</h3>
+			<script>makeNav('nav nav-crumbs')</script>
+		</div>
+
+		<div class="card">
+			<h3>Material Nav</h3>
+			<script>makeNav('nav nav-material')</script>
+		</div>
+
+		<script>
+		$("#navigation a").on("click",function(e){
+				e.preventDefault();
+				$(this).closest("li").addClass("active")
+					.siblings().removeClass("active")
+		})
+		</script>
+	</div>
+
+	<div class="container" id="viewwindow">
+
+		<h2> View Window </h2>
+		<div class="view-window" style="background-image: url('../img/terr.jpg')"></div>
+	</div>
+
+	<div class="container" id="gridsystem">
+		<h2> Grid System </h2>
+	</div>
+
+	<div class="container" id="flextsystem">
+		<h2> Flex System </h2>
+	</div>
+	
+	<script>
+		const makeTable = (classes='') => {
+			const head = ['ID','Office','Name','Email','Phone'];
+			const body = [
+				['101',"Data 1",'data1@example.com','555-0001'],
+		        ['102',"Data 2",'data2@example.com','555-0002'],
+		        ['103',"Data 3",'data3@example.com','555-0003'],
+		        ['104',"Data 4",'data4@example.com','555-0004'],
+		        ['105',"Data 5",'data5@example.com','555-0005'],
+		    ];
+
+		    // let ran = Math.floor(Math.random()*Links.length);
+		    document.write(`
+		    <table class="${classes}">
+		        <thead><tr>${head.reduce((r,o)=>r+`<th>${o}</th>`,'')}</tr></thead>
+		        <tbody>${body.reduce((r,o,i)=>r+
+		            `<tr>${
+		                [i+1,...o].reduce((r,o)=>r+`<td>${o}</td>`,'')
+		            }</tr>`,'')
+		        }</tbody>
+		    </table>
+		    `);
+		}
+	</script>
+
+	<div class="container" id="tables">
+		<h2> Tables </h2>
+
+		<div class="card">
+			<h3>Basic Table</h3>
+			<script>makeTable("table")</script>
+		</div>
+
+		<div class="card">
+			<h3>Striped Table</h3>
+			<script>makeTable("table striped")</script>
+		</div>
+		
+		<div class="card">
+			<h3>Lined Vertical</h3>
+			<script>makeTable("table lined vertical")</script>
+		</div>
+
+		<div class="card">
+			<h3>Lined Horizontal</h3>
+			<script>makeTable("table lined horizontal")</script>
+		</div>
+
+		<div class="card">
+			<h3>Lined Border</h3>
+			<script>makeTable("table lined border")</script>
+		</div>
+
+		<div class="card">
+			<h3>Lined</h3>
+			<script>makeTable("table lined all")</script>
+		</div>
+	</div>
+
+	<div class="container" id="figures">
+		<h2> Figures </h2>
+		<div class="card">
+
+		<h3>Basic Figures</h3>
+
+			<figure class="figure">
+				<img src="../img/product.jpg" alt="placeholder">
+				<figcaption>Product</figcaption>
+			</figure>
+		</div>
+
+		<div class="card">
+
+			<h3>Figure Grid</h3>
+			<div class="grid gap">
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>Product</figcaption>
+					</figure>
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>Product</figcaption>
+					</figure>
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>Product</figcaption>
+					</figure>
+				</div>
+			</div>
+		</div>
+
+		<div class="card medium">
+				<h3>Product Grid</h3>
+			<div class="grid gap">
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure product">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>Product Name</figcaption>
+						<div>$40.00</div>
+					</figure>
+
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure product">
+						
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>Product Name</figcaption>
+						<div>$40.00</div>
+					</figure>
+
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure product">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>Product Name</figcaption>
+						<div>$40.00</div>
+					</figure>
+				</div>
+			</div>
+		</div>	
+
+
+
+		<div class="card medium">
+
+		<h3>Product Overlay</h3>
+		<div class="grid gap">
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure product product-overlay">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>
+							<div class="caption-body">
+								<div>Product Name</div>
+								<div>$40.00</div>
+								<div class="form-control"><button type="button" class="form-button-small">Add to cart</button></div>
+							</div>
+						</figcaption>
+					</figure>
+
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure product product-overlay">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>
+							<div class="caption-body">
+								<div>Product Name</div>
+								<div>$40.00</div>
+							</div>
+						</figcaption>
+					</figure>
+
+				</div>
+				<div class="col-xs-12 col-md-4">
+					<figure class="figure product product-overlay">
+						<img src="../img/product.jpg" alt="placeholder">
+						<figcaption>
+							<div class="caption-body">
+								<div>Product Name</div>
+								<div>$40.00</div>
+							</div>
+						</figcaption>
+					</figure>
+				</div>
+			</div>
+		</div>	
+	</div>
+
+	<div class="container" id="forms">
+		
+		<h2>Forms</h2>
+
+		
+
+		<div class="card">
+
+			<h3> Default Inputs </h3>
+
+			<form>
+				<input type="text">
+				<input type="number">
+				<input type="password">
+				<input type="url">
+				<input type="email">
+				<input type="datetime-local">
+				<input type="search">
+				<input type="date">
+
+			</form>
+
+			<h3 id="inputs">Form Input</h3>
+
+			<form>
+				<input type="text" placeholder="Text" class="form-input">
+				<input type="email" placeholder="Email" class="form-input">
+				<input type="password" placeholder="Password" class="form-input">
+				<input type="search" placeholder="Search" class="form-input">
+			</form>
+
+			<h3 id="labels">Form Label</h3>
+
+			<form>
+				<label class="form-label">Example</label>
+				<input type="text" placeholder="Text" class="form-input">
+				<label class="form-label">Example</label>
+				<input type="email" placeholder="Email" class="form-input">
+				<label class="form-label">Example</label>
+				<input type="password" placeholder="Password" class="form-input">
+				<label class="form-label">Example</label>
+				<input type="search" placeholder="Search" class="form-input">
+			</form>
+
+			<h3 id="controls"> Form Control </h3>
+
+			<form>
+				<div class="form-control display-flex flex-align-center">
+					<div class="flex-none"><label class="form-label">Example</label></div>
+					<div class="flex-stretch"><input type="text" placeholder="Text" class="form-input"></div>
+					<div class="flex-none"><label class="form-label">Example</label></div>
+					<div class="flex-stretch"><input type="text" placeholder="Text" class="form-input"></div>
+
+				</div>
+				<div class="form-control">
+					<label class="form-label">Example</label>
+				<input type="email" placeholder="Email" class="form-input">
+				</div>
+				<div class="form-control">
+					<label class="form-label">Example</label>
+				<input type="password" placeholder="Password" class="form-input">
+				</div>
+				<div class="form-control">
+					<label class="form-label">Example</label>
+					<input type="search" placeholder="Search" class="form-input">
+				</div>	
+			</form>
+		</div>
+
+		<h2 id="buttons"> Buttons </h2>
+
+		<div class="card">
+
+			<h3> Default Buttons </h3>
+			<button >Button</button>
+
+			<h3> Form Buttons </h3>
+
+			<div class="form-control">
+				<button type="button" class="form-button">Button</button>
+			</div>
+			<div class="form-control">
+				<input type="button" class="form-button" value="input">
+			</div>
+			<div class="form-control">
+				<a href="#" class="form-button">Anchor</a>
+			</div>
+		</div>
+
+		<h2> Hotdog </h2>
+
+		<div class="card">
+
+			<div class="form-control">
+				<form>
+					<input type="search" class="hotdog" placeholder="Search">
+				</form>
+
+			</div>
+
+			<div class="form-control">
+				<form>
+					<input type="search" placeholder="Search" class="hotdog dark">
+				</form>
+			</div>
+
+
+			<div class="card medium form-control">
+				<form>
+					<input type="search" placeholder="Search" class="hotdog light">
+				</form>
+			</div>
+
+			<div class="form-control">
+				<form class="hotdog flex-align-center">
+					<span> &equiv; </span>
+					<input type="search" placeholder="Search">
+				</form>
+			</div>
+		
+		</div>
+	</div>
+
+	<div class="container" id="select">
+		<h2> Select</h2>
+
+		<div class="card">
+			<div class="form-select">
+					<select>
+						<option>0 Stars</option>
+						<option>1 Star</option>
+						<option>2 Stars</option>
+						<option>3 Stars</option>
+						<option>4 Stars</option>
+						<option>5 Stars</option>
+					</select>
+			</div>
+
+			<div class="display-flex">
+				<div class="flex-stretch"> </div>
+					
+					<div class="flex-none">
+						<div class="form-select">
+								<select>
+									<option>0 Stars</option>
+									<option>1 Star</option>
+									<option>2 Stars</option>
+									<option>3 Stars</option>
+									<option>4 Stars</option>
+									<option>5 Stars</option>
+								</select>
+						</div>
+					</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="container" id="checkboxes">
+
+	<h2>Checkboxes</h2>
+
+	<div class="card soft">
+
+		<h3>Heart Checkbox</h3>
+
+		<div class="favorite">
+			
+			<input type="checkbox" id="heart-wishlist" class="hidden">
+			<label for="heart-wishlist">&hearts;</label>
+		</div>
+
+		<h3> Toggle </h3>
+
+		<div class="toggle">
+			<input type="checkbox" id="toggle" class="hidden">
+			<label for="toggle"></label>
+		</div>
+
+	</div>
+</div>
+
+
+</body>
+
+
+
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
